@@ -37,8 +37,8 @@ export function Hub() {
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Replayground</h1>
         </div>
         <p className="max-w-2xl text-lg text-white/70">
-          Solo remakes of tabletop games, rebuilt with Copilot just for fun. Pick a game and play against the
-          bots.
+          Solo remakes of tabletop and arcade games, rebuilt with Copilot just for fun. Pick a game and play
+          against the bots.
         </p>
       </header>
       <section aria-label="Games" className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">

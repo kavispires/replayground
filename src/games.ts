@@ -49,6 +49,14 @@ export const games: GameEntry[] = [
     tags: ['Deduction', 'Daily challenge', 'Beat the Machine'],
     accent: '#4caf50',
   },
+  {
+    id: 'pop-rush',
+    title: 'Pop Rush',
+    inspiredBy: 'Super Pang',
+    tagline: 'Harpoon bouncing balloons into ever-smaller pieces across ten stages or an endless panic.',
+    tags: ['Arcade', 'Action', 'Endless mode'],
+    accent: '#ff4d8d',
+  },
 ];
 
 export function gameUrl(id: string, base: string = import.meta.env.BASE_URL): string {

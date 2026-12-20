@@ -1,0 +1,40 @@
+@import "tailwindcss" source("./");
+
+@theme {
+  --font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --font-display: "Avenir Next Condensed", "Avenir Next", "Arial Narrow", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --color-night: #120c24;
+  --color-night-soft: #1f1640;
+  --color-pop: #ff4d8d;
+  --color-pop-dark: #d6336c;
+  --color-sky: #4cc9f0;
+  --color-sun: #ffd166;
+  --color-mint: #5eead4;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background:
+    radial-gradient(ellipse at 20% 0%, #3a1d6e88, transparent 55%),
+    radial-gradient(ellipse at 80% 100%, #0e4a6b66, transparent 60%), #120c24;
+  color: #f4f0ff;
+  overscroll-behavior: none;
+}
+
+body {
+  min-width: 320px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@keyframes bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-40px);
+  }
+}

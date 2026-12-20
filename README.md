@@ -1,6 +1,6 @@
 # Replayground
 
-Solo remakes of tabletop games, rebuilt with Copilot just for fun. A hub page lists every game; each game is
+Solo remakes of tabletop and arcade games, rebuilt with Copilot just for fun. A hub page lists every game; each game is
 its own page in a single Vite multi-page app.
 
 | Game            | Folder                  | Inspired by     |
@@ -10,6 +10,7 @@ its own page in a single Vite multi-page app.
 | Got Five!       | `games/got-five`        | Got Five        |
 | Crazy Race      | `games/race`            | Magical Athlete |
 | Logic Vault     | `games/logic-vault`     | Turing Machine  |
+| Pop Rush        | `games/pop-rush`        | Super Pang      |
 
 ## Stack
 
