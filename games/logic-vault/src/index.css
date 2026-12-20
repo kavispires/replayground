@@ -1,0 +1,35 @@
+@import "tailwindcss" source("./");
+
+@theme {
+  --font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+  --font-mono: "SF Mono", ui-monospace, Menlo, monospace;
+  --color-felt: #1f6b3a;
+  --color-felt-dark: #164f2b;
+  --color-brand: #4caf50;
+  --color-brand-dark: #2e7d32;
+  --color-navy: #1d2a3a;
+  --color-navy-soft: #2a3a4f;
+  --color-led: #ff8a3d;
+  --color-paper: #fbfaf7;
+  --color-shape-b: #2563eb;
+  --color-shape-y: #d97706;
+  --color-shape-p: #7c3aed;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at 20% 0%, #2f8f52 0%, transparent 55%),
+    radial-gradient(ellipse at 90% 100%, #123f23 0%, transparent 60%), var(--color-felt);
+  color: var(--color-navy);
+  font-family: var(--font-sans);
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}

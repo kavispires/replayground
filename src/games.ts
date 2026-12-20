@@ -41,6 +41,14 @@ export const games: GameEntry[] = [
     tags: ['Racing', 'Drafting', 'Narrated'],
     accent: '#7c8cff',
   },
+  {
+    id: 'logic-vault',
+    title: 'Logic Vault',
+    inspiredBy: 'Turing Machine',
+    tagline: 'Question hidden verifiers with punch-code proposals and crack the three-digit code.',
+    tags: ['Deduction', 'Daily challenge', 'Beat the Machine'],
+    accent: '#4caf50',
+  },
 ];
 
 export function gameUrl(id: string, base: string = import.meta.env.BASE_URL): string {

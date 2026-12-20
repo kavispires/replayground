@@ -9,6 +9,7 @@ its own page in a single Vite multi-page app.
 | Agent Boulevard | `games/agent-boulevard` | Agent Avenue    |
 | Got Five!       | `games/got-five`        | Got Five        |
 | Crazy Race      | `games/race`            | Magical Athlete |
+| Logic Vault     | `games/logic-vault`     | Turing Machine  |
 
 ## Stack
 

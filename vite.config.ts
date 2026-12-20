@@ -72,6 +72,14 @@ export default defineConfig({
         extends: true,
         test: { name: 'race', include: ['games/race/src/**/*.test.{ts,tsx}'], environment: 'node' },
       },
+      {
+        extends: true,
+        test: {
+          name: 'logic-vault',
+          include: ['games/logic-vault/src/**/*.test.{ts,tsx}'],
+          environment: 'node',
+        },
+      },
     ],
   },
 });
