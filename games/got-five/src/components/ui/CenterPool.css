@@ -1,0 +1,123 @@
+/**
+ * Styles for CenterPool component
+ */
+
+.center-pool {
+  width: 100%;
+}
+
+.pool-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 44px);
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+  align-items: center;
+}
+
+.pool-tile {
+  width: 44px;
+  height: 44px;
+  border-radius: 6px;
+  border: 2px solid #333;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  font-weight: bold;
+  user-select: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.pool-tile:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+}
+
+.pool-tile-content {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+}
+
+.pool-tile-number {
+  font-size: 18px;
+  font-weight: bold;
+  color: white;
+  margin-bottom: 4px;
+}
+
+.pool-tile-dots {
+  display: flex;
+  gap: 2px;
+  justify-content: center;
+}
+
+.pool-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffffff;
+}
+
+/* Color variations */
+.pool-tile-red {
+  background: linear-gradient(135deg, #ff4d4f, #cf1322);
+  border-color: #8b0000;
+}
+
+.pool-tile-blue {
+  background: linear-gradient(135deg, #1890ff, #0050b3);
+  border-color: #003a8c;
+}
+
+.pool-tile-green {
+  background: linear-gradient(135deg, #52c41a, #274e11);
+  border-color: #1b4620;
+}
+
+.pool-tile-yellow {
+  background: linear-gradient(135deg, #faad14, #d46b08);
+  border-color: #ad6800;
+}
+
+.pool-tile-purple {
+  background: linear-gradient(135deg, #722ed1, #431377);
+  border-color: #2f1050;
+}
+
+.deck-remaining {
+  font-size: 12px;
+  color: #475569;
+  font-weight: 600;
+  padding: 8px 4px 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .pool-grid {
+    grid-template-columns: repeat(3, 40px);
+    gap: 6px;
+  }
+
+  .pool-tile-number {
+    font-size: 14px;
+  }
+
+  .pool-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .pool-tile {
+    width: 40px;
+    height: 40px;
+    border-width: 1px;
+  }
+}

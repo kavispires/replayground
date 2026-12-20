@@ -1,0 +1,4149 @@
+{
+  "schemaVersion": "2.0.0",
+  "seasons": [
+    {
+      "id": 1,
+      "name": "Cast Toons: Season 1",
+      "description": "Original cast from Flip Valley."
+    },
+    {
+      "id": 2,
+      "name": "Cast Toons: Season 2",
+      "description": "Fresh-faced actors with Return and Fish mechanics."
+    },
+    {
+      "id": 3,
+      "name": "Cast Toons: Season 3",
+      "description": "Sky Row, FLY, RECALL and WAKE."
+    },
+    {
+      "id": 4,
+      "name": "Cast Toons: Season 4",
+      "description": "Hibernation and positional play."
+    },
+    {
+      "id": 5,
+      "name": "Cast Toons: Season 5",
+      "description": "Royalties and Spotlight."
+    }
+  ],
+  "cards": [
+    {
+      "id": "s1_caterpillar",
+      "imageId": "caterpillar",
+      "name": "Caterpillar",
+      "rank": 0,
+      "count": 2,
+      "soloCount": 2,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "COSTS 3 TO DISMISS INSTEAD OF 5",
+      "abilityText": null,
+      "ability": {
+        "trigger": "PASSIVE",
+        "type": "DISMISS_COST_SELF",
+        "params": {
+          "cost": 3
+        }
+      },
+      "starterPack": 1
+    },
+    {
+      "id": "s1_skunk",
+      "imageId": "skunk",
+      "name": "Skunk",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "IF you made less than 4 fame, make exactly 4 fame this turn",
+      "ability": {
+        "trigger": "PASSIVE",
+        "type": "MINIMUM_TURN_FAME",
+        "params": {
+          "minimum": 4
+        }
+      },
+      "starterPack": 1
+    },
+    {
+      "id": "s1_dragonfly",
+      "imageId": "dragonfly",
+      "name": "Dragonfly",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 PER unique adjacent card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_UNIQUE_ADJACENT",
+        "params": {
+          "bonus": 1
+        }
+      },
+      "starterPack": 1
+    },
+    {
+      "id": "s1_bee",
+      "imageId": "bee",
+      "name": "Bee",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": null,
+      "ability": null,
+      "starterPack": 1
+    },
+    {
+      "id": "s1_snail",
+      "imageId": "snail",
+      "name": "Snail",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": null,
+      "ability": null,
+      "starterPack": 1
+    },
+    {
+      "id": "s2_mosquito",
+      "imageId": "mosquito",
+      "name": "Mosquito",
+      "rank": 0,
+      "count": 2,
+      "soloCount": 2,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": null,
+      "ability": null,
+      "starterPack": 2
+    },
+    {
+      "id": "s2_spider",
+      "imageId": "spider",
+      "name": "Spider",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 PER card below this card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_CARD_IN_COLUMN_DIRECTION",
+        "params": {
+          "direction": "BELOW",
+          "bonus": 1
+        }
+      },
+      "starterPack": 2
+    },
+    {
+      "id": "s2_grasshopper",
+      "imageId": "grasshopper",
+      "name": "Grasshopper",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 PER card above this card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_CARD_IN_COLUMN_DIRECTION",
+        "params": {
+          "direction": "ABOVE",
+          "bonus": 1
+        }
+      },
+      "starterPack": 2
+    },
+    {
+      "id": "s2_ladybug",
+      "imageId": "ladybug",
+      "name": "Ladybug",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "ADJACENT CARDS COST 3 INSTEAD OF 5 TO DISMISS",
+      "abilityText": null,
+      "ability": {
+        "trigger": "PASSIVE",
+        "type": "DISMISS_COST_ADJACENT",
+        "params": {
+          "cost": 3
+        }
+      },
+      "starterPack": 2
+    },
+    {
+      "id": "s2_firefly",
+      "imageId": "firefly",
+      "name": "Firefly",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "IF total scored fame is less than 4, your next Hire costs 1 less fame this turn",
+      "ability": {
+        "trigger": "PASSIVE",
+        "type": "HIRE_DISCOUNT_IF_LOW_FAME",
+        "params": {
+          "threshold": 4,
+          "discount": 1
+        }
+      },
+      "starterPack": 2,
+      "shortAbilityText": "IF scored fame < 4, your next Hire costs 1 less"
+    },
+    {
+      "id": "s1_ostrich",
+      "imageId": "ostrich",
+      "name": "Ostrich",
+      "season": 1,
+      "rank": 1,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Stack the next revealed card on this card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_NEXT_ON_SELF",
+        "params": {}
+      }
+    },
+    {
+      "id": "s1_eagle",
+      "imageId": "eagle",
+      "name": "Eagle",
+      "season": 1,
+      "rank": 2,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "Flip the next placed card unless it cannot be flipped (its ability does not activate)",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLIP_NEXT_CARD",
+        "params": {}
+      }
+    },
+    {
+      "id": "s1_donkey",
+      "imageId": "donkey",
+      "name": "Donkey",
+      "season": 1,
+      "rank": 3,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+5 IF in the lower row. If so, dismiss this card after the Market phase",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ROW_AND_DISMISS_AFTER_MARKET",
+        "params": {
+          "row": "LOWER",
+          "bonus": 5
+        }
+      }
+    },
+    {
+      "id": "s1_butterfly",
+      "imageId": "butterfly",
+      "name": "Butterfly",
+      "season": 1,
+      "rank": 4,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN HIRED, YOU MAY DISMISS A CATERPILLAR",
+      "abilityText": null,
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "OPTIONAL_DISMISS_BY_NAME",
+        "params": {
+          "targetName": "Caterpillar"
+        }
+      }
+    },
+    {
+      "id": "s1_dog",
+      "imageId": "dog",
+      "name": "Dog",
+      "season": 1,
+      "rank": 5,
+      "count": 4,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+5 IF there is at least one DOG in the market or any other player's grid",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_NAME_IN_MARKET",
+        "params": {
+          "targetName": "Dog",
+          "bonus": 5
+        }
+      }
+    },
+    {
+      "id": "s1_goat",
+      "imageId": "goat",
+      "name": "Goat",
+      "season": 1,
+      "rank": 6,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+3 IF in the upper row",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ROW",
+        "params": {
+          "row": "UPPER",
+          "bonus": 3
+        }
+      }
+    },
+    {
+      "id": "s1_sheep",
+      "imageId": "sheep",
+      "name": "Sheep",
+      "season": 1,
+      "rank": 7,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+4 IF in the middle column",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_COLUMN",
+        "params": {
+          "col": 1,
+          "bonus": 4
+        }
+      }
+    },
+    {
+      "id": "s1_camel",
+      "imageId": "camel",
+      "name": "Camel",
+      "season": 1,
+      "rank": 8,
+      "count": 5,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+2 IF no other player or the market has more CAMELS than you",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_MOST_OR_TIED_NAME_VS_MARKET",
+        "params": {
+          "targetName": "Camel",
+          "bonus": 2
+        }
+      }
+    },
+    {
+      "id": "s1_rabbit",
+      "imageId": "rabbit",
+      "name": "Rabbit",
+      "season": 1,
+      "rank": 9,
+      "count": 4,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "Stack this card on top of the first RABBIT or face-down card in your grid, if possible",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_ON_FIRST_NAME_OR_FACEDOWN",
+        "params": {
+          "targetName": "Rabbit"
+        }
+      }
+    },
+    {
+      "id": "s1_horse",
+      "imageId": "horse",
+      "name": "Horse",
+      "season": 1,
+      "rank": 10,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN HIRED, DISCARD ANY NUMBER OF MARKET CARDS AND REFILL",
+      "abilityText": null,
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "REFRESH_SELECTED_MARKET_CARDS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s1_snake",
+      "imageId": "snake",
+      "name": "Snake",
+      "season": 1,
+      "rank": 11,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Dismiss the top card of your deck and stack the top card from the toon deck on this card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "DISMISS_TOP_DECK_AND_STACK_FROM_TOON_DECK",
+        "params": {}
+      }
+    },
+    {
+      "id": "s1_elephant",
+      "imageId": "elephant",
+      "name": "Elephant",
+      "season": 1,
+      "rank": 12,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "Flip the previous placed card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLIP_PREVIOUS_CARD",
+        "params": {}
+      }
+    },
+    {
+      "id": "s1_rooster",
+      "imageId": "rooster",
+      "name": "Rooster",
+      "season": 1,
+      "rank": 13,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 PER card rank 13 or lower (including this card)",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_MAX_RANK",
+        "params": {
+          "maxRank": 13,
+          "bonus": 1,
+          "includeSelf": true
+        }
+      }
+    },
+    {
+      "id": "s1_cat",
+      "imageId": "cat",
+      "name": "Cat",
+      "season": 1,
+      "rank": 14,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": true,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE DISMISSED",
+      "abilityText": "+1 PER starting card in your dismissed cards",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_DISMISSED_STARTER",
+        "params": {
+          "bonus": 1
+        }
+      }
+    },
+    {
+      "id": "s1_alligator",
+      "imageId": "alligator",
+      "name": "Alligator",
+      "season": 1,
+      "rank": 15,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After the Market phase, dismiss an adjacent card",
+      "ability": {
+        "trigger": "POST_MARKET",
+        "type": "DISMISS_ADJACENT_CARD",
+        "params": {}
+      }
+    },
+    {
+      "id": "s1_lion",
+      "imageId": "lion",
+      "name": "Lion",
+      "season": 1,
+      "rank": 16,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+4 IF all adjacent cards are ranked 16 or lower",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ADJACENT_MAX_RANK",
+        "params": {
+          "maxRank": 16,
+          "bonus": 4
+        }
+      }
+    },
+    {
+      "id": "s1_monkey",
+      "imageId": "monkey",
+      "name": "Monkey",
+      "season": 1,
+      "rank": 17,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "IF placed in the upper row, move this card to a row above and place the next card in its space",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "MOVE_SELF_ABOVE_UPPER_ROW",
+        "params": {}
+      }
+    },
+    {
+      "id": "s1_pig",
+      "imageId": "pig",
+      "name": "Pig",
+      "season": 1,
+      "rank": 18,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": -1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false,
+        "requiresFameDismissal": true,
+        "mustBeHired": true
+      },
+      "specialEffectText": "CAN ONLY BE DISMISSED WITH FAME",
+      "abilityText": "Must be hired when you can afford its price and have a Market action available",
+      "ability": {
+        "trigger": "PASSIVE",
+        "type": "FORCED_HIRE_IF_AFFORDABLE",
+        "params": {}
+      },
+      "shortAbilityText": "Must be hired if affordable"
+    },
+    {
+      "id": "s1_peacock",
+      "imageId": "peacock",
+      "name": "Peacock",
+      "season": 1,
+      "rank": 19,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN HIRED, GAIN 2 AND TAKE A BONUS MARKET ACTION",
+      "abilityText": null,
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "GAIN_FAME_AND_ACTION",
+        "params": {
+          "fame": 2,
+          "actions": 1
+        }
+      }
+    },
+    {
+      "id": "s1_turkey",
+      "imageId": "turkey",
+      "name": "Turkey",
+      "season": 1,
+      "rank": 20,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Stack this card on the previous placed card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_ON_PREVIOUS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s1_bull",
+      "imageId": "bull",
+      "name": "Bull",
+      "season": 1,
+      "rank": 21,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "+7 IF one or more cards in your grid are face down",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ANY_FACEDOWN",
+        "params": {
+          "bonus": 7
+        }
+      }
+    },
+    {
+      "id": "s1_tiger",
+      "imageId": "tiger",
+      "name": "Tiger",
+      "season": 1,
+      "rank": 22,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": true,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE DISMISSED",
+      "abilityText": "+1 PER card in your dismissed cards",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_DISMISSED_CARD",
+        "params": {
+          "bonus": 1
+        }
+      }
+    },
+    {
+      "id": "s1_deer",
+      "imageId": "deer",
+      "name": "Deer",
+      "season": 1,
+      "rank": 23,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+5 IF each face-up card in your grid is unique",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ALL_FACEUP_UNIQUE",
+        "params": {
+          "bonus": 5
+        }
+      }
+    },
+    {
+      "id": "s1_bear",
+      "imageId": "bear",
+      "name": "Bear",
+      "season": 1,
+      "rank": 24,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 PER face-up card in your grid",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_FACEUP_IN_GRID",
+        "params": {
+          "bonus": 1
+        }
+      }
+    },
+    {
+      "id": "s1_cow",
+      "imageId": "cow",
+      "name": "Cow",
+      "season": 1,
+      "rank": 25,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Copy the fame of an adjacent card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "COPY_HIGHEST_ADJACENT_FAME",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_salamander",
+      "imageId": "salamander",
+      "name": "Salamander",
+      "season": 2,
+      "rank": 1,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "IF the next revealed card is rank 1 or lower, return it",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "RETURN_NEXT_IF_MAX_RANK",
+        "params": {
+          "maxRank": 1
+        }
+      }
+    },
+    {
+      "id": "s2_groundhog",
+      "imageId": "groundhog",
+      "name": "Groundhog",
+      "season": 2,
+      "rank": 2,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After the Market phase, dismiss this card if first or last in your grid",
+      "ability": {
+        "trigger": "POST_MARKET",
+        "type": "DISMISS_SELF_IF_FIRST_OR_LAST_SLOT",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_rat",
+      "imageId": "rat",
+      "name": "Rat",
+      "season": 2,
+      "rank": 3,
+      "count": 4,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CARDS IN RAT'S STACK COST 1 FEWER TO DISMISS",
+      "abilityText": "Stack this card on the previous placed card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_ON_PREVIOUS_AND_DISMISS_DISCOUNT",
+        "params": {
+          "discount": 1
+        }
+      }
+    },
+    {
+      "id": "s2_goldfish",
+      "imageId": "goldfish",
+      "name": "Goldfish",
+      "season": 2,
+      "rank": 4,
+      "count": 5,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": ["FISH"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED / FISH",
+      "abilityText": "+1 PER FISH card (including this card)",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_TAG",
+        "params": {
+          "tag": "FISH",
+          "bonus": 1,
+          "includeSelf": true
+        }
+      }
+    },
+    {
+      "id": "s2_mole",
+      "imageId": "mole",
+      "name": "Mole",
+      "season": 2,
+      "rank": 5,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "IF placed in the lower row, stack this card on the card above",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_ON_ABOVE_IF_LOWER",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_hen",
+      "imageId": "hen",
+      "name": "Hen",
+      "season": 2,
+      "rank": 6,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 PER card rank 6 or higher (including this card)",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_MIN_RANK",
+        "params": {
+          "minRank": 6,
+          "bonus": 1,
+          "includeSelf": true
+        }
+      }
+    },
+    {
+      "id": "s2_starfish",
+      "imageId": "starfish",
+      "name": "Starfish",
+      "season": 2,
+      "rank": 7,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": ["FISH"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED / FISH",
+      "abilityText": "Flip the previous placed card unless it cannot be flipped and stack this card on it",
+      "shortAbilityText": "Flip the previous card, then stack on it",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLIP_PREVIOUS_AND_STACK",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_raccoon",
+      "imageId": "raccoon",
+      "name": "Raccoon",
+      "season": 2,
+      "rank": 8,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN HIRED, YOU MAY HIRE A DISMISSED CARD FOR 0",
+      "abilityText": null,
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "OPTIONAL_HIRE_FROM_DISMISSED_FREE",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_panther",
+      "imageId": "panther",
+      "name": "Panther",
+      "season": 2,
+      "rank": 9,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN HIRED, DISMISS A FACE-UP CARD IN YOUR GRID FOR 0",
+      "abilityText": "Stack this card on the previous placed card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_ON_PREVIOUS",
+        "params": {},
+        "onHire": {
+          "type": "MANDATORY_DISMISS_GRID_FREE",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s2_opossum",
+      "imageId": "opossum",
+      "name": "Opossum",
+      "season": 2,
+      "rank": 10,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": true,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE DISMISSED",
+      "abilityText": "+2 PER pair of identical cards in your dismissed cards",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_DISMISSED_PAIR",
+        "params": {
+          "bonus": 2
+        }
+      }
+    },
+    {
+      "id": "s2_mongoose",
+      "imageId": "mongoose",
+      "name": "Mongoose",
+      "season": 2,
+      "rank": 11,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Dismiss the bottom card of your deck and add the top card of the toon deck to the top of your deck",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "DISMISS_BOTTOM_DECK_AND_DRAW_FROM_TOON_DECK",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_capybara",
+      "imageId": "capybara",
+      "name": "Capybara",
+      "season": 2,
+      "rank": 12,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+4 IF there are at least three cards remaining in your deck",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_MIN_DECK_SIZE",
+        "params": {
+          "minCards": 3,
+          "bonus": 4
+        }
+      }
+    },
+    {
+      "id": "s2_crow",
+      "imageId": "crow",
+      "name": "Crow",
+      "season": 2,
+      "rank": 13,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN DISMISSED, YOU MAY HIRE A CARD IN THE MARKET FOR 0 AND REFILL",
+      "abilityText": null,
+      "ability": {
+        "trigger": "ON_DISMISS",
+        "type": "OPTIONAL_HIRE_MARKET_FREE_AND_REFILL",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_coyote",
+      "imageId": "coyote",
+      "name": "Coyote",
+      "season": 2,
+      "rank": 14,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Return the previous placed card (if it cannot be returned, stack this card with it instead)",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "RETURN_PREVIOUS_OR_STACK",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_clownfish",
+      "imageId": "clownfish",
+      "name": "Clownfish",
+      "season": 2,
+      "rank": 15,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": ["FISH"],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "FISH",
+      "abilityText": "+2 IF adjacent to at least one Fish card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ADJACENT_TAG",
+        "params": {
+          "tag": "FISH",
+          "bonus": 2
+        }
+      }
+    },
+    {
+      "id": "s2_fox",
+      "imageId": "fox",
+      "name": "Fox",
+      "season": 2,
+      "rank": 16,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+3 IF there is at least one HEN, ROOSTER, or QUAIL in the market or any player's grid",
+      "shortAbilityText": "+3 IF Hen, Rooster, or Quail is in a grid or market",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ANY_NAME_IN_GRID_OR_MARKET",
+        "params": {
+          "names": ["Hen", "Rooster", "Quail"],
+          "bonus": 3
+        }
+      }
+    },
+    {
+      "id": "s2_crab",
+      "imageId": "crab",
+      "name": "Crab",
+      "season": 2,
+      "rank": 17,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "IF placed in the middle column, return this card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "RETURN_SELF_IF_COLUMN",
+        "params": {
+          "col": 1
+        }
+      }
+    },
+    {
+      "id": "s2_swordfish",
+      "imageId": "swordfish",
+      "name": "Swordfish",
+      "season": 2,
+      "rank": 18,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 8,
+      "tags": ["FISH"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED / FISH",
+      "abilityText": "Flip the previous placed card unless it cannot be flipped and flip the next revealed card unless it cannot be flipped",
+      "shortAbilityText": "Flip the previous and next cards unless protected",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLIP_PREVIOUS_AND_NEXT",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_gorilla",
+      "imageId": "gorilla",
+      "name": "Gorilla",
+      "season": 2,
+      "rank": 19,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "IF placed in the upper row, place the next revealed card in a row above",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "PLACE_NEXT_IN_ROW_ABOVE",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_vulture",
+      "imageId": "vulture",
+      "name": "Vulture",
+      "season": 2,
+      "rank": 20,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After the Market phase, dismiss the lowest rank card in your grid",
+      "ability": {
+        "trigger": "POST_MARKET",
+        "type": "DISMISS_LOWEST_RANK_IN_GRID",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_zebra",
+      "imageId": "zebra",
+      "name": "Zebra",
+      "season": 2,
+      "rank": 21,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": true
+      },
+      "specialEffectText": "CANNOT BE RETURNED",
+      "abilityText": "Return the lowest rank card in your grid and place this card in its space",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "RETURN_LOWEST_RANK_AND_TAKE_SPACE",
+        "params": {}
+      }
+    },
+    {
+      "id": "s2_shark",
+      "imageId": "shark",
+      "name": "Shark",
+      "season": 2,
+      "rank": 22,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "+1 PER FISH card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_TAG",
+        "params": {
+          "tag": "FISH",
+          "bonus": 1,
+          "includeSelf": false
+        }
+      }
+    },
+    {
+      "id": "s2_rhinoceros",
+      "imageId": "rhinoceros",
+      "name": "Rhinoceros",
+      "season": 2,
+      "rank": 23,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+3 PER adjacent odd-rank card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_ADJACENT_ODD_RANK",
+        "params": {
+          "bonus": 3
+        }
+      }
+    },
+    {
+      "id": "s2_hippopotamus",
+      "imageId": "hippopotamus",
+      "name": "Hippopotamus",
+      "season": 2,
+      "rank": 24,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 PER card remaining in your deck",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_REMAINING_DECK_CARD",
+        "params": {
+          "bonus": 1
+        }
+      }
+    },
+    {
+      "id": "s2_sloth",
+      "imageId": "sloth",
+      "name": "Sloth",
+      "season": 2,
+      "rank": 25,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "Stack on the previous placed card",
+      "abilityText": "+5 IF your grid has at least eight cards",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_MIN_GRID_SIZE",
+        "params": {
+          "minCards": 8,
+          "bonus": 5
+        },
+        "onPlace": {
+          "type": "STACK_ON_PREVIOUS",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "button_axolotl",
+      "imageId": "axolotl",
+      "name": "Axolotl",
+      "rank": 26,
+      "count": 2,
+      "isStarter": false,
+      "isButtonCard": true,
+      "soloExcluded": false,
+      "baseFame": 7,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false,
+        "cannotBeMoved": false
+      },
+      "specialEffectText": "WHEN HIRED, FLIP YOUR BUTTON FACE UP",
+      "abilityText": null,
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "RECHARGE_BUTTON",
+        "params": {}
+      }
+    },
+    {
+      "id": "button_platypus",
+      "imageId": "platypus",
+      "name": "Platypus",
+      "rank": 26,
+      "count": 2,
+      "isStarter": false,
+      "isButtonCard": true,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN HIRED, FLIP YOUR BUTTON FACE UP",
+      "abilityText": "+3 IF your Button is face down (used)",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_BUTTON_USED",
+        "params": {
+          "bonus": 3
+        },
+        "onHire": {
+          "type": "RECHARGE_BUTTON",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "button_tapir",
+      "imageId": "tapir",
+      "name": "Tapir",
+      "rank": 26,
+      "count": 2,
+      "isStarter": false,
+      "isButtonCard": true,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN HIRED, FLIP YOUR BUTTON FACE UP",
+      "abilityText": "You may activate both Button powers at once",
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "RECHARGE_BUTTON",
+        "params": {
+          "allowBoth": true
+        }
+      }
+    },
+    {
+      "id": "button_tasmania_devil",
+      "imageId": "tasmania_devil",
+      "name": "Tasmania Devil",
+      "rank": 26,
+      "count": 2,
+      "isStarter": false,
+      "isButtonCard": true,
+      "soloExcluded": false,
+      "baseFame": 10,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN HIRED, FLIP YOUR BUTTON FACE UP",
+      "abilityText": "You must use the Button to refresh the market",
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "RECHARGE_BUTTON",
+        "params": {
+          "mustRefreshMarket": true
+        }
+      }
+    },
+    {
+      "id": "p3_ant",
+      "imageId": "ant",
+      "name": "Ant",
+      "rank": 0,
+      "count": 2,
+      "soloCount": 2,
+      "isStarter": true,
+      "starterPack": 3,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WHEN DISMISSED, gain 1 fame immediately.",
+      "ability": {
+        "trigger": "ON_DISMISS",
+        "type": "GAIN_FAME_AND_ACTION",
+        "params": {
+          "fame": 1,
+          "actions": 0
+        }
+      }
+    },
+    {
+      "id": "p3_wasp",
+      "imageId": "wasp",
+      "name": "Wasp",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 3,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "If total scored fame is less than 4, gain 1 fame and your next Dismiss costs 2 less fame this turn.",
+      "ability": {
+        "trigger": "LOW_FAME",
+        "type": "LOW_FAME_DISMISS",
+        "params": {
+          "threshold": 4
+        }
+      }
+    },
+    {
+      "id": "p3_beetle",
+      "imageId": "beetle",
+      "name": "Beetle",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 3,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": null,
+      "ability": null
+    },
+    {
+      "id": "p3_moth",
+      "imageId": "moth",
+      "name": "Moth",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 3,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 IF in the upper row.",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ROW",
+        "params": {
+          "row": "UPPER",
+          "bonus": 1
+        }
+      }
+    },
+    {
+      "id": "p3_earthworm",
+      "imageId": "earthworm",
+      "name": "Earthworm",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 3,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": null,
+      "ability": null
+    },
+    {
+      "id": "p4_flea",
+      "imageId": "flea",
+      "name": "Flea",
+      "rank": 0,
+      "count": 2,
+      "soloCount": 2,
+      "isStarter": true,
+      "starterPack": 4,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": null,
+      "ability": null
+    },
+    {
+      "id": "p4_cockroach",
+      "imageId": "cockroach",
+      "name": "Cockroach",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 4,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "If total scored fame is less than 4, gain 1 fame and choose 1 card in your grid to HIBERNATE next round.",
+      "ability": {
+        "trigger": "LOW_FAME",
+        "type": "LOW_FAME_HIBERNATE",
+        "params": {
+          "threshold": 4
+        }
+      }
+    },
+    {
+      "id": "p4_mantis",
+      "imageId": "mantis",
+      "name": "Mantis",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 4,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After your grid is complete, you may SWAP this card with an adjacent card.",
+      "ability": {
+        "trigger": "POST_GRID",
+        "type": "SWAP_ADJACENT",
+        "params": {}
+      }
+    },
+    {
+      "id": "p4_centipede",
+      "imageId": "centipede",
+      "name": "Centipede",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 4,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 IF in space 1 or space 6.",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_FIRST_OR_SIXTH",
+        "params": {
+          "bonus": 1
+        }
+      }
+    },
+    {
+      "id": "p4_cicada",
+      "imageId": "cicada",
+      "name": "Cicada",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 4,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "HIBERNATE (until dismissed).",
+      "ability": {
+        "trigger": "PASSIVE",
+        "type": "HIBERNATE_PERSISTENT",
+        "params": {}
+      }
+    },
+    {
+      "id": "p5_gnat",
+      "imageId": "gnat",
+      "name": "Gnat",
+      "rank": 0,
+      "count": 2,
+      "soloCount": 2,
+      "isStarter": true,
+      "starterPack": 5,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": null,
+      "ability": null
+    },
+    {
+      "id": "p5_scarab",
+      "imageId": "scarab",
+      "name": "Scarab",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 5,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Gain 1 ROYALTY.",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "GAIN_ROYALTY",
+        "params": {}
+      }
+    },
+    {
+      "id": "p5_cricket",
+      "imageId": "cricket",
+      "name": "Cricket",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 5,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "If total scored fame is less than 4, gain 2 ROYALTIES.",
+      "ability": {
+        "trigger": "LOW_FAME",
+        "type": "LOW_FAME_ROYALTIES",
+        "params": {
+          "threshold": 4
+        }
+      }
+    },
+    {
+      "id": "p5_scorpion",
+      "imageId": "scorpion",
+      "name": "Scorpion",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 5,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 IF in a corner space (1, 3, 4, or 6).",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_CORE_CORNER",
+        "params": {
+          "bonus": 1
+        }
+      }
+    },
+    {
+      "id": "p5_pill_bug",
+      "imageId": "pill_bug",
+      "name": "Pill Bug",
+      "rank": 0,
+      "count": 1,
+      "soloCount": 1,
+      "isStarter": true,
+      "starterPack": 5,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": null,
+      "ability": null
+    },
+    {
+      "id": "s3_hamster",
+      "imageId": "hamster",
+      "name": "Hamster",
+      "season": 3,
+      "rank": 1,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WHEN DISMISSED, gain 2 fame immediately",
+      "ability": {
+        "trigger": "ON_DISMISS",
+        "type": "GAIN_FAME_AND_ACTION",
+        "params": {
+          "fame": 2,
+          "actions": 0
+        }
+      }
+    },
+    {
+      "id": "s3_ferret",
+      "imageId": "ferret",
+      "name": "Ferret",
+      "season": 3,
+      "rank": 2,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After the Market phase, dismiss this card if in the lower row",
+      "ability": {
+        "trigger": "POST_MARKET",
+        "type": "DISMISS_SELF_IF_ROW",
+        "params": {
+          "row": "LOWER"
+        }
+      }
+    },
+    {
+      "id": "s3_meerkat",
+      "imageId": "meerkat",
+      "name": "Meerkat",
+      "season": 3,
+      "rank": 3,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+4 IF directly below a card in the Sky Row",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_BELOW_SKY",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_sparrow",
+      "imageId": "sparrow",
+      "name": "Sparrow",
+      "season": 3,
+      "rank": 4,
+      "count": 4,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": ["FLY"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "FLY / CANNOT BE FLIPPED Stack this card on top of the first SPARROW in the Sky Row, if possible",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLY_ONLY",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_badger",
+      "imageId": "badger",
+      "name": "Badger",
+      "season": 3,
+      "rank": 5,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "RECALL a dismissed card to the bottom of your deck",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "RECALL_BOTTOM",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_squirrel",
+      "imageId": "squirrel",
+      "name": "Squirrel",
+      "season": 3,
+      "rank": 6,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WAKE an adjacent face-down card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "WAKE_ADJACENT",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_hummingbird",
+      "imageId": "hummingbird",
+      "name": "Hummingbird",
+      "season": 3,
+      "rank": 7,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": ["FLY"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "FLY / CANNOT BE FLIPPED",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLY_ONLY",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_frog",
+      "imageId": "frog",
+      "name": "Frog",
+      "season": 3,
+      "rank": 8,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WHEN HIRED, RECALL a dismissed card to the top of your deck",
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "RECALL_TOP",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_bat",
+      "imageId": "bat",
+      "name": "Bat",
+      "season": 3,
+      "rank": 9,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Flip this card and stack on top of the previous card on the grid",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLIP_SELF_AND_STACK_PREVIOUS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_woodpecker",
+      "imageId": "woodpecker",
+      "name": "Woodpecker",
+      "season": 3,
+      "rank": 10,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": ["FLY"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "FLY / CANNOT BE FLIPPED Flip the previous placed card unless it cannot be flipped",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLIP_PREVIOUS_CARD",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_quail",
+      "imageId": "quail",
+      "name": "Quail",
+      "season": 3,
+      "rank": 11,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+1 PER card ranked 6 to 18 (including this card)",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_RANK_SIX_TO_EIGHTEEN",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_weasel",
+      "imageId": "weasel",
+      "name": "Weasel",
+      "season": 3,
+      "rank": 12,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WAKE the previous placed card. +2 IF you woke a card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_WOKE",
+        "params": {},
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "WAKE_PREVIOUS",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s3_swallow",
+      "imageId": "swallow",
+      "name": "Swallow",
+      "season": 3,
+      "rank": 13,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": ["FLY"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "FLY / CANNOT BE FLIPPED Flip the next revealed card unless it cannot be flipped (its ability does not activate)",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLIP_NEXT_CARD",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_beaver",
+      "imageId": "beaver",
+      "name": "Beaver",
+      "season": 3,
+      "rank": 14,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WHEN HIRED, DISCARD ANY NUMBER OF MARKET CARDS AND REFILL",
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "REFRESH_SELECTED_MARKET_CARDS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_wolverine",
+      "imageId": "wolverine",
+      "name": "Wolverine",
+      "season": 3,
+      "rank": 15,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "RECALL a dismissed card ranked 10 or lower and stack it on this card (its ability does not activate)",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "RECALL_LOW_STACK",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_magpie",
+      "imageId": "magpie",
+      "name": "Magpie",
+      "season": 3,
+      "rank": 16,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": ["FLY"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "FLY / CANNOT BE FLIPPED Dismiss the previous placed card unless it cannot be dismissed",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "DISMISS_PREVIOUS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_jackal",
+      "imageId": "jackal",
+      "name": "Jackal",
+      "season": 3,
+      "rank": 17,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Dismiss the top card of your deck and add the top card of the toon deck to the top of your deck",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "DISMISS_TOP_DECK_AND_DRAW_FROM_TOON_DECK",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_porcupine",
+      "imageId": "porcupine",
+      "name": "Porcupine",
+      "season": 3,
+      "rank": 18,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": true,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE DISMISSED",
+      "abilityText": "CANNOT BE DISMISSED +2 IF adjacent to a face-down card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_ADJACENT_FACEDOWN",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_lynx",
+      "imageId": "lynx",
+      "name": "Lynx",
+      "season": 3,
+      "rank": 19,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "RECALL a dismissed card into the next space. After the Market phase, dismiss that card again",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "RECALL_NEXT_TEMPORARY",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_cheetah",
+      "imageId": "cheetah",
+      "name": "Cheetah",
+      "season": 3,
+      "rank": 20,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After the Market phase, dismiss an adjacent card",
+      "ability": {
+        "trigger": "POST_MARKET",
+        "type": "DISMISS_ADJACENT_CARD",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_hyena",
+      "imageId": "hyena",
+      "name": "Hyena",
+      "season": 3,
+      "rank": 21,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "RECALL the highest-rank card in your dismissed pile and stack it on this card (its ability does not activate)",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "RECALL_HIGHEST_STACK",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_giraffe",
+      "imageId": "giraffe",
+      "name": "Giraffe",
+      "season": 3,
+      "rank": 22,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "CANNOT BE FLIPPED +2 PER FLY card in your Sky Row",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_SKY_FLY",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_moose",
+      "imageId": "moose",
+      "name": "Moose",
+      "season": 3,
+      "rank": 23,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": true,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE DISMISSED",
+      "abilityText": "CANNOT BE DISMISSED +2 PER card dismissed this round",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_ROUND_DISMISSAL",
+        "params": {}
+      }
+    },
+    {
+      "id": "s3_walrus",
+      "imageId": "walrus",
+      "name": "Walrus",
+      "season": 3,
+      "rank": 24,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Stack this card on the previous placed card. +1 PER card in your grid",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_GRID_CARD",
+        "params": {},
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "STACK_ON_PREVIOUS",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s3_orangutan",
+      "imageId": "orangutan",
+      "name": "Orangutan",
+      "season": 3,
+      "rank": 25,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "CANNOT BE FLIPPED +4 IF your grid has at least 7 face-up cards",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_MIN_GRID_SIZE",
+        "params": {
+          "minCards": 7,
+          "bonus": 4,
+          "faceUpOnly": true
+        }
+      }
+    },
+    {
+      "id": "s4_lemur",
+      "imageId": "lemur",
+      "name": "Lemur",
+      "season": 4,
+      "rank": 1,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+5 IF in space 1",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_SLOT_ONE",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_chameleon",
+      "imageId": "chameleon",
+      "name": "Chameleon",
+      "season": 4,
+      "rank": 2,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After your grid is complete, SWAP this card with any adjacent card",
+      "ability": {
+        "trigger": "POST_GRID",
+        "type": "SWAP_ADJACENT_REQUIRED",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_panda",
+      "imageId": "panda",
+      "name": "Panda",
+      "season": 4,
+      "rank": 3,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "HIBERNATE (until dismissed). Costs 1 fame to dismiss",
+      "ability": {
+        "trigger": "PASSIVE",
+        "type": "DISMISS_COST_SELF",
+        "params": {
+          "cost": 1
+        }
+      },
+      "persistentHibernate": true
+    },
+    {
+      "id": "s4_gecko",
+      "imageId": "gecko",
+      "name": "Gecko",
+      "season": 4,
+      "rank": 4,
+      "count": 4,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "SWAP this card with the previous placed card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "SWAP_PREVIOUS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_armadillo",
+      "imageId": "armadillo",
+      "name": "Armadillo",
+      "season": 4,
+      "rank": 5,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Stack this card on the previous placed card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_ON_PREVIOUS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_otter",
+      "imageId": "otter",
+      "name": "Otter",
+      "season": 4,
+      "rank": 6,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+6 IF in space 6",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_SLOT_SIX",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_koala",
+      "imageId": "koala",
+      "name": "Koala",
+      "season": 4,
+      "rank": 7,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "The next revealed card HIBERNATES for the next round",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "HIBERNATE_NEXT",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_hedgehog",
+      "imageId": "hedgehog",
+      "name": "Hedgehog",
+      "season": 4,
+      "rank": 8,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Place this card face-down",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLIP_SELF",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_pangolin",
+      "imageId": "pangolin",
+      "name": "Pangolin",
+      "season": 4,
+      "rank": 9,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "CANNOT BE FLIPPED Stack this card on the previous placed card if its rank is 9 or higher",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_PREVIOUS_IF_MIN_RANK",
+        "params": {
+          "minRank": 9
+        }
+      }
+    },
+    {
+      "id": "s4_wallaby",
+      "imageId": "wallaby",
+      "name": "Wallaby",
+      "season": 4,
+      "rank": 10,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+3 IF in a corner space (1, 3, 4, or 6)",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_CORE_CORNER",
+        "params": {
+          "bonus": 3
+        }
+      }
+    },
+    {
+      "id": "s4_red_panda",
+      "imageId": "red_panda",
+      "name": "Red Panda",
+      "season": 4,
+      "rank": 11,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Choose any card in your grid; that card and its stack HIBERNATE for the next round",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "HIBERNATE_ANY",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_toad",
+      "imageId": "toad",
+      "name": "Toad",
+      "season": 4,
+      "rank": 12,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WAKE an adjacent face-down card. +2 IF you woke a card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_WOKE",
+        "params": {},
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "WAKE_ADJACENT",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s4_iguana",
+      "imageId": "iguana",
+      "name": "Iguana",
+      "season": 4,
+      "rank": 13,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After the Market phase, dismiss an adjacent card",
+      "ability": {
+        "trigger": "POST_MARKET",
+        "type": "DISMISS_ADJACENT_CARD",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_kangaroo",
+      "imageId": "kangaroo",
+      "name": "Kangaroo",
+      "season": 4,
+      "rank": 14,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "You may stack the next revealed card on this card IF its rank is lower than this card's rank",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "OPTIONAL_STACK_LOWER_NEXT",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_wombat",
+      "imageId": "wombat",
+      "name": "Wombat",
+      "season": 4,
+      "rank": 15,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WHEN HIRED, DISMISS A FACE-UP CARD IN YOUR GRID FOR 0",
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "MANDATORY_DISMISS_GRID_FREE",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_llama",
+      "imageId": "llama",
+      "name": "Llama",
+      "season": 4,
+      "rank": 16,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+3 IF every card in this card's column has the same rank parity (all odd or all even)",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_COLUMN_PARITY",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_chinchilla",
+      "imageId": "chinchilla",
+      "name": "Chinchilla",
+      "season": 4,
+      "rank": 17,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WHEN HIRED, DISCARD ANY NUMBER OF MARKET CARDS AND REFILL. Stack this card on the previous placed card",
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "REFRESH_SELECTED_MARKET_CARDS",
+        "params": {},
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "STACK_ON_PREVIOUS",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s4_warthog",
+      "imageId": "warthog",
+      "name": "Warthog",
+      "season": 4,
+      "rank": 18,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WAKE a face-down card in your grid and activate its reveal ability",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "WAKE_AND_REVEAL",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_polar_bear",
+      "imageId": "polar_bear",
+      "name": "Polar Bear",
+      "season": 4,
+      "rank": 19,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "The previous placed card HIBERNATES for the next round",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "HIBERNATE_PREVIOUS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_bison",
+      "imageId": "bison",
+      "name": "Bison",
+      "season": 4,
+      "rank": 20,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 6,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "CANNOT BE FLIPPED Flip the previous placed card unless it cannot be flipped",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "FLIP_PREVIOUS_CARD",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_octopus",
+      "imageId": "octopus",
+      "name": "Octopus",
+      "season": 4,
+      "rank": 21,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After your grid is complete, SWAP any two cards in your grid. +2 PER card that changed spaces this round",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_MOVED_CARDS",
+        "params": {},
+        "onPostGrid": {
+          "trigger": "POST_GRID",
+          "type": "SWAP_ANY_PAIR",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s4_grizzly_bear",
+      "imageId": "grizzly_bear",
+      "name": "Grizzly Bear",
+      "season": 4,
+      "rank": 22,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+3 PER card that started this round in your grid from previous hibernation",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_RETAINED_CARDS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_elk",
+      "imageId": "elk",
+      "name": "Elk",
+      "season": 4,
+      "rank": 23,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+2 PER card in your grid whose rank is lower than the card placed immediately after it",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_RANK_ASCENDING",
+        "params": {}
+      }
+    },
+    {
+      "id": "s4_gazelle",
+      "imageId": "gazelle",
+      "name": "Gazelle",
+      "season": 4,
+      "rank": 24,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Stack this card on the previous placed card. +3 IF in the upper row",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ROW",
+        "params": {
+          "row": "UPPER",
+          "bonus": 3
+        },
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "STACK_ON_PREVIOUS",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s4_whale",
+      "imageId": "whale",
+      "name": "Whale",
+      "season": 4,
+      "rank": 25,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "CANNOT BE FLIPPED +2 PER card in your grid ranked 15 or higher",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_MIN_RANK",
+        "params": {
+          "minRank": 15,
+          "bonus": 2,
+          "includeSelf": true
+        }
+      }
+    },
+    {
+      "id": "s5_penguin",
+      "imageId": "penguin",
+      "name": "Penguin",
+      "season": 5,
+      "rank": 1,
+      "count": 4,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Gain 2 ROYALTIES",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "GAIN_ROYALTIES",
+        "params": {
+          "amount": 2
+        }
+      }
+    },
+    {
+      "id": "s5_lemming",
+      "imageId": "lemming",
+      "name": "Lemming",
+      "season": 5,
+      "rank": 2,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": ["SPOTLIGHT"],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "SPOTLIGHT Gain fame equal to the Spotlight die",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "SPOTLIGHT_FAME",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_mink",
+      "imageId": "mink",
+      "name": "Mink",
+      "season": 5,
+      "rank": 3,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WHEN DISMISSED, gain 4 ROYALTIES",
+      "ability": {
+        "trigger": "ON_DISMISS",
+        "type": "GAIN_ROYALTIES",
+        "params": {
+          "amount": 4
+        }
+      }
+    },
+    {
+      "id": "s5_quokka",
+      "imageId": "quokka",
+      "name": "Quokka",
+      "season": 5,
+      "rank": 4,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Stack the next revealed card on this card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_NEXT_ON_SELF",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_gopher",
+      "imageId": "gopher",
+      "name": "Gopher",
+      "season": 5,
+      "rank": 5,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After the Market phase, dismiss this card if in the upper row",
+      "ability": {
+        "trigger": "POST_MARKET",
+        "type": "DISMISS_SELF_IF_ROW",
+        "params": {
+          "row": "UPPER"
+        }
+      }
+    },
+    {
+      "id": "s5_parrot",
+      "imageId": "parrot",
+      "name": "Parrot",
+      "season": 5,
+      "rank": 6,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 1,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "+3 IF adjacent to a card of the same rank parity (both odd or both even)",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ADJACENT_SAME_PARITY",
+        "params": {
+          "bonus": 3
+        }
+      }
+    },
+    {
+      "id": "s5_baboon",
+      "imageId": "baboon",
+      "name": "Baboon",
+      "season": 5,
+      "rank": 7,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 6,
+      "tags": ["SPOTLIGHT"],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "SPOTLIGHT Lose fame equal to the Spotlight die",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "SPOTLIGHT_LOSE",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_flamingo",
+      "imageId": "flamingo",
+      "name": "Flamingo",
+      "season": 5,
+      "rank": 8,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Gain 2 ROYALTIES, then place 1 ROYALTY on a Market card (whoever hires it takes that ROYALTY; not a discount)",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "GAIN_AND_PLACE_MARKET_ROYALTY",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_dolphin",
+      "imageId": "dolphin",
+      "name": "Dolphin",
+      "season": 5,
+      "rank": 9,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WAKE an adjacent face-down card. +2 IF you woke a card",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_WOKE",
+        "params": {},
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "WAKE_ADJACENT",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s5_ocelot",
+      "imageId": "ocelot",
+      "name": "Ocelot",
+      "season": 5,
+      "rank": 10,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Spend 1 ROYALTY. If you cannot, flip this card face-down",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "PAY_OR_FLIP",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_lobster",
+      "imageId": "lobster",
+      "name": "Lobster",
+      "season": 5,
+      "rank": 11,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "CANNOT BE FLIPPED +2 IF in the lower row",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_ROW",
+        "params": {
+          "row": "LOWER",
+          "bonus": 2
+        }
+      }
+    },
+    {
+      "id": "s5_anteater",
+      "imageId": "anteater",
+      "name": "Anteater",
+      "season": 5,
+      "rank": 12,
+      "count": 3,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Stack this card on the previous placed card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_ON_PREVIOUS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_kiwi",
+      "imageId": "kiwi",
+      "name": "Kiwi",
+      "season": 5,
+      "rank": 13,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WHEN HIRED, DISCARD ANY NUMBER OF MARKET CARDS AND REFILL",
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "REFRESH_SELECTED_MARKET_CARDS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_tarsier",
+      "imageId": "tarsier",
+      "name": "Tarsier",
+      "season": 5,
+      "rank": 14,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": ["SPOTLIGHT"],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "SPOTLIGHT Reroll the Spotlight die. Gain fame equal to either the old or new value. The new value is the new Spotlight value",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "SPOTLIGHT_REROLL",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_yak",
+      "imageId": "yak",
+      "name": "Yak",
+      "season": 5,
+      "rank": 15,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 5,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "After the Market phase, dismiss the lowest-rank card in your grid",
+      "ability": {
+        "trigger": "POST_MARKET",
+        "type": "DISMISS_LOWEST_RANK_IN_GRID",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_jellyfish",
+      "imageId": "jellyfish",
+      "name": "Jellyfish",
+      "season": 5,
+      "rank": 16,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "CANNOT BE FLIPPED Flip any number of other cards in your grid (unless they cannot be flipped). +2 PER face-down card in your grid",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_FACEDOWN",
+        "params": {},
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "FLIP_ANY",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s5_emu",
+      "imageId": "emu",
+      "name": "Emu",
+      "season": 5,
+      "rank": 17,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Dismiss the top card of your deck and add the top card of the toon deck to the top of your deck",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "DISMISS_TOP_DECK_AND_DRAW_FROM_TOON_DECK",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_dodo",
+      "imageId": "dodo",
+      "name": "Dodo",
+      "season": 5,
+      "rank": 18,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 0,
+      "tags": ["SPOTLIGHT"],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false,
+        "mustBeHired": true
+      },
+      "specialEffectText": null,
+      "abilityText": "SPOTLIGHT Must be purchased if you have enough money. Lose fame equal to the Spotlight die",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "SPOTLIGHT_LOSE",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_manatee",
+      "imageId": "manatee",
+      "name": "Manatee",
+      "season": 5,
+      "rank": 19,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Stack this card on the previous placed card",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "STACK_ON_PREVIOUS",
+        "params": {}
+      }
+    },
+    {
+      "id": "s5_okapi",
+      "imageId": "okapi",
+      "name": "Okapi",
+      "season": 5,
+      "rank": 20,
+      "count": 2,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "WHEN HIRED, GAIN 2 AND TAKE A BONUS MARKET ACTION",
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "GAIN_FAME_AND_ACTION",
+        "params": {
+          "fame": 2,
+          "actions": 1
+        }
+      }
+    },
+    {
+      "id": "s5_orca",
+      "imageId": "orca",
+      "name": "Orca",
+      "season": 5,
+      "rank": 21,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "CANNOT BE FLIPPED WAKE all face-down cards in your grid. +2 PER card woken this way",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_WOKEN",
+        "params": {},
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "WAKE_ALL",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s5_narwhal",
+      "imageId": "narwhal",
+      "name": "Narwhal",
+      "season": 5,
+      "rank": 22,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE FLIPPED",
+      "abilityText": "CANNOT BE FLIPPED +2 PER card in your grid ranked 10 or lower",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_MAX_RANK",
+        "params": {
+          "maxRank": 10,
+          "bonus": 2,
+          "includeSelf": true
+        }
+      }
+    },
+    {
+      "id": "s5_mandrill",
+      "imageId": "mandrill",
+      "name": "Mandrill",
+      "season": 5,
+      "rank": 23,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 2,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Spend any number of ROYALTIES; +2 fame PER ROYALTY spent this way",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_ROYALTIES_SPENT",
+        "params": {},
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "SPEND_FOR_FAME",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s5_cassowary",
+      "imageId": "cassowary",
+      "name": "Cassowary",
+      "season": 5,
+      "rank": 24,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 3,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": null,
+      "abilityText": "Stack this card on the previous placed card. +4 IF your grid has at least 7 cards",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_IF_MIN_GRID_SIZE",
+        "params": {
+          "minCards": 7,
+          "bonus": 4
+        },
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "STACK_ON_PREVIOUS",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "s5_wolf",
+      "imageId": "wolf",
+      "name": "Wolf",
+      "season": 5,
+      "rank": 25,
+      "count": 1,
+      "isStarter": false,
+      "soloExcluded": false,
+      "baseFame": 4,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": true,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "CANNOT BE DISMISSED",
+      "abilityText": "CANNOT BE DISMISSED +2 PER unique rank in your grid",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_UNIQUE_RANK",
+        "params": {
+          "bonus": 2
+        }
+      }
+    },
+    {
+      "id": "button_echidna",
+      "imageId": "echidna",
+      "name": "Echidna",
+      "rank": 26,
+      "count": 2,
+      "baseFame": 4,
+      "isStarter": false,
+      "isButtonCard": true,
+      "requiredSeason": 5,
+      "soloExcluded": false,
+      "tags": [],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "WHEN HIRED, FLIP YOUR BUTTON FACE UP",
+      "abilityText": "WHEN HIRED, FLIP YOUR BUTTON FACE UP You may activate the Button to gain 2 ROYALTIES and set the Spotlight die to any number (instead of its normal powers)",
+      "shortAbilityText": "Use the Button to gain 2 Royalties and choose Spotlight instead",
+      "ability": {
+        "trigger": "ON_HIRE",
+        "type": "RECHARGE_BUTTON",
+        "params": {
+          "allowRoyalties": true
+        }
+      }
+    },
+    {
+      "id": "cameo_dragon",
+      "imageId": "dragon",
+      "name": "Dragon",
+      "season": 1,
+      "rank": 27,
+      "count": 1,
+      "baseFame": 2,
+      "isStarter": false,
+      "isCameo": true,
+      "soloExcluded": false,
+      "tags": ["CAMEO"],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "LEGENDARY CAMEO",
+      "abilityText": "CAMEO Dismiss any number of cards from your grid and/or your deck (unless they cannot be dismissed). +2 PER card in your dismissed pile",
+      "shortAbilityText": "Dismiss any grid/deck cards. +2 per dismissed card.",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "BONUS_PER_DISMISSED_CARD",
+        "params": {
+          "bonus": 2
+        },
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "DRAGON_DISMISS",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "cameo_kraken",
+      "imageId": "kraken",
+      "name": "Kraken",
+      "season": 2,
+      "rank": 27,
+      "count": 1,
+      "baseFame": 4,
+      "isStarter": false,
+      "isCameo": true,
+      "soloExcluded": false,
+      "tags": ["CAMEO", "FISH"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "LEGENDARY CAMEO",
+      "abilityText": "CAMEO / CANNOT BE FLIPPED / FISH Counts as 3 FISH cards. Return any number of other cards in your grid to your deck; gain +3 fame PER card returned and +1 PER card remaining in your deck",
+      "shortAbilityText": "Counts as 3 Fish. Return any others: +3 each; +1 per deck card.",
+      "ability": {
+        "trigger": "CHECK_FAME",
+        "type": "KRAKEN_FAME",
+        "params": {},
+        "onPlace": {
+          "trigger": "ON_PLACE",
+          "type": "KRAKEN_RETURN",
+          "params": {}
+        }
+      }
+    },
+    {
+      "id": "cameo_phoenix",
+      "imageId": "phoenix",
+      "name": "Phoenix",
+      "season": 3,
+      "rank": 27,
+      "count": 1,
+      "baseFame": 3,
+      "isStarter": false,
+      "isCameo": true,
+      "soloExcluded": false,
+      "tags": ["CAMEO", "FLY"],
+      "flags": {
+        "cannotBeFlipped": true,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "LEGENDARY CAMEO",
+      "abilityText": "CAMEO / FLY (ignores the 3-space limit) / CANNOT BE FLIPPED WAKE all face-down cards in your grid, then RECALL up to 3 dismissed cards and stack them on this card (their abilities do not activate)",
+      "shortAbilityText": "FLY without limit. CANNOT BE FLIPPED. Wake all, then recall up to 3 onto this stack.",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "PHOENIX_WAKE_RECALL",
+        "params": {}
+      }
+    },
+    {
+      "id": "cameo_griffin",
+      "imageId": "griffin",
+      "name": "Griffin",
+      "season": 4,
+      "rank": 27,
+      "count": 1,
+      "baseFame": 4,
+      "isStarter": false,
+      "isCameo": true,
+      "soloExcluded": false,
+      "tags": ["CAMEO"],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "LEGENDARY CAMEO",
+      "abilityText": "CAMEO After your grid is complete, WAKE any number of face-down cards and rearrange all cards in your grid into any spaces (keeping stacks intact). Choose up to 2 other cards to HIBERNATE until dismissed",
+      "shortAbilityText": "After filling the grid: wake, rearrange stacks, hold up to 2.",
+      "ability": {
+        "trigger": "POST_GRID",
+        "type": "GRIFFIN_REARRANGE",
+        "params": {}
+      }
+    },
+    {
+      "id": "cameo_unicorn",
+      "imageId": "unicorn",
+      "name": "Unicorn",
+      "season": 5,
+      "rank": 27,
+      "count": 1,
+      "baseFame": 4,
+      "isStarter": false,
+      "isCameo": true,
+      "soloExcluded": false,
+      "tags": ["CAMEO", "SPOTLIGHT"],
+      "flags": {
+        "cannotBeFlipped": false,
+        "cannotBeDismissed": false,
+        "cannotBeReturned": false
+      },
+      "specialEffectText": "LEGENDARY CAMEO",
+      "abilityText": "CAMEO / SPOTLIGHT Gain 3 ROYALTIES (you may spend them this round). Choose any Spotlight value (1–6) separately for each card in your grid. During the final flip, you may add ALL your ROYALTIES to your score",
+      "shortAbilityText": "Gain 3 spendable coins. Choose each die. Final score: no coin cap.",
+      "ability": {
+        "trigger": "ON_PLACE",
+        "type": "UNICORN_ROYALTIES",
+        "params": {}
+      }
+    }
+  ],
+  "starterPacks": [
+    {
+      "id": 1,
+      "name": "Starting Pack 1"
+    },
+    {
+      "id": 2,
+      "name": "Starting Pack 2"
+    },
+    {
+      "id": 3,
+      "name": "Starting Pack 3"
+    },
+    {
+      "id": 4,
+      "name": "Starting Pack 4"
+    },
+    {
+      "id": 5,
+      "name": "Starting Pack 5"
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+/**
+ * Styles for DeductionSheet component
+ */
+
+.deduction-sheet {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.deduction-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.guess-panel {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding: 10px;
+  border: 2px solid #1677ff;
+  border-radius: 8px;
+  background: #e6f4ff;
+  color: #0f3d66;
+  font-size: 12px;
+}
+
+.guess-panel > span {
+  flex-basis: 100%;
+}
+
+.guess-slots {
+  display: grid;
+  flex-basis: 100%;
+  grid-template-columns: repeat(5, minmax(70px, 1fr));
+  gap: 5px;
+}
+
+.guess-slot {
+  padding: 5px;
+  border: 1px solid #91caff;
+  border-radius: 4px;
+  background: #ffffff;
+  text-align: center;
+  font-weight: 700;
+}
+
+.deduction-sheet-head {
+  background: linear-gradient(135deg, #e6f7ff, #f0f5ff);
+  border-bottom: 2px solid #1890ff;
+}
+
+.deduction-summary {
+  padding: 12px 0;
+}
+
+.deduction-grid {
+  margin-top: 16px;
+  padding: 12px;
+  background: #fafafa;
+  border-radius: 4px;
+  border: 1px solid #f0f0f0;
+  overflow-x: auto;
+  max-height: 600px;
+  overflow-y: auto;
+}
+
+.number-tracker {
+  padding: 12px;
+  background: #fffdf5;
+  border: 1px solid #d6c7a1;
+  border-radius: 10px;
+}
+
+.tracker-slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(54px, 1fr));
+  gap: 6px;
+  margin-bottom: 14px;
+}
+
+.tracker-slot {
+  min-height: 42px;
+  padding: 5px 4px;
+  border: 2px solid #8b5a9f;
+  border-radius: 8px;
+  background: #f7effa;
+  color: #4a3155;
+  text-align: center;
+  font-size: 10px;
+}
+
+.tracker-slot strong {
+  display: block;
+  margin-top: 2px;
+  font-size: 10px;
+}
+
+.number-board {
+  display: grid;
+  gap: 4px;
+}
+
+.number-board-row {
+  display: grid;
+  grid-template-columns: 38px repeat(12, minmax(22px, 1fr));
+  gap: 3px;
+  align-items: center;
+  min-width: 360px;
+  padding: 3px;
+  border-radius: 6px;
+}
+
+.number-board-row-green {
+  background: #dff1d8;
+}
+.number-board-row-purple {
+  background: #eadcf2;
+}
+.number-board-row-blue {
+  background: #d9edf7;
+}
+.number-board-row-red {
+  background: #f6d8d8;
+}
+.number-board-row-yellow {
+  background: #f8e9bd;
+}
+
+.number-board-label {
+  color: #475569;
+  font-size: 8px;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+.number-board-cell {
+  position: relative;
+  min-width: 22px;
+  height: 43px;
+  padding: 0;
+  border: 1px solid rgba(71, 85, 105, 0.35);
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.85);
+  color: #334155;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.number-board-marker {
+  display: block;
+  margin-top: 3px;
+  font-size: 11px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.number-board-marker-sort {
+  color: #7c3aed;
+}
+
+.number-board-marker-compare.same {
+  color: #15803d;
+}
+
+.number-board-marker-compare.different {
+  color: #b91c1c;
+}
+
+.number-board-number,
+.number-board-dots {
+  display: block;
+}
+
+.number-board-number {
+  font-size: 12px;
+}
+
+.number-board-dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 4px;
+}
+
+.number-board-dot {
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.number-board-cell:hover {
+  transform: translateY(-1px);
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.18);
+}
+
+.number-board-cell.crossed-out {
+  background: #64748b;
+  color: #f8fafc;
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.number-board-cell:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.number-board-cell:not(:disabled) {
+  cursor: pointer;
+}
+
+.number-board-cell.crossed-out::after {
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 3px;
+  content: "";
+}
+
+.tracker-hint {
+  margin: 10px 0 0;
+  color: #64748b;
+  font-size: 11px;
+  text-align: center;
+}
+
+.question-track {
+  margin: 0 0 14px;
+  padding: 10px;
+  overflow-x: auto;
+  border: 2px solid #c4b5fd;
+  border-radius: 8px;
+  background: #faf5ff;
+}
+
+.question-track-title {
+  margin-bottom: 8px;
+  color: #581c87;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.sort-question-track,
+.compare-question-track {
+  display: grid;
+  gap: 4px;
+  align-items: end;
+}
+
+.sort-placement-label {
+  display: block;
+  margin-bottom: 8px;
+  color: #6d28d9;
+  font-size: 13px;
+  text-align: center;
+}
+
+.sort-question-track {
+  grid-template-columns: repeat(11, minmax(0, 1fr));
+  min-width: 420px;
+  flex-wrap: nowrap;
+}
+
+.compare-question-track {
+  grid-template-columns: repeat(5, minmax(42px, 1fr)) auto;
+}
+
+.compare-track-position {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 4px;
+  border-bottom: 3px solid #a78bfa;
+  color: #64748b;
+  font-size: 9px;
+  text-align: center;
+}
+
+.sort-track-gap {
+  display: flex;
+  min-height: 42px;
+  align-items: center;
+  justify-content: center;
+}
+
+.sort-track-slot {
+  display: flex;
+  min-height: 42px;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 4px;
+  border-bottom: 3px solid #a78bfa;
+  color: #64748b;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.question-tile {
+  display: flex;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  border: 2px solid #334155;
+  border-radius: 6px;
+  color: white;
+  font-size: 11px;
+  line-height: 1;
+  box-shadow: 0 2px 5px rgba(15, 23, 42, 0.25);
+}
+
+.question-tile span {
+  margin-top: 3px;
+  font-size: 9px;
+  letter-spacing: 1px;
+}
+
+.question-tile-red {
+  background: linear-gradient(135deg, #ff4d4f, #cf1322);
+}
+.question-tile-blue {
+  background: linear-gradient(135deg, #1890ff, #0050b3);
+}
+.question-tile-green {
+  background: linear-gradient(135deg, #52c41a, #274e11);
+}
+.question-tile-yellow {
+  background: linear-gradient(135deg, #faad14, #d46b08);
+}
+.question-tile-purple {
+  background: linear-gradient(135deg, #722ed1, #431377);
+}
+
+.compare-result {
+  align-self: center;
+  min-width: 92px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  font-size: 11px;
+  text-align: center;
+}
+
+.compare-result.same {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.compare-result.different {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.deduction-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.deduction-table thead {
+  position: sticky;
+  top: 0;
+  background: #f5f5f5;
+  z-index: 10;
+}
+
+.deduction-table th {
+  padding: 4px 2px;
+  border: 1px solid #d9d9d9;
+  text-align: center;
+  font-weight: bold;
+  background: #fafafa;
+  min-width: 24px;
+  height: 24px;
+}
+
+.deduction-table tbody tr {
+  border-bottom: 1px solid #e8e8e8;
+}
+
+.deduction-table tbody tr:hover {
+  background: rgba(24, 144, 255, 0.05);
+}
+
+.number-header {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  min-width: 24px;
+  max-width: 24px;
+  font-size: 10px;
+  padding: 2px;
+}
+
+.slot-label {
+  padding: 8px 4px;
+  font-weight: bold;
+  background: #f0f0f0;
+  position: sticky;
+  left: 0;
+  z-index: 5;
+  min-width: 60px;
+  text-align: center;
+  border-right: 2px solid #1890ff;
+}
+
+.tile-cell {
+  padding: 2px;
+  text-align: center;
+  border: 1px solid #e8e8e8;
+  min-width: 24px;
+  height: 24px;
+  background: white;
+}
+
+.tile-cell:hover {
+  background: #e6f7ff;
+}
+
+.deduction-checkbox {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .deduction-grid {
+    max-height: 400px;
+    font-size: 10px;
+  }
+
+  .number-header {
+    min-width: 20px;
+    max-width: 20px;
+    font-size: 8px;
+  }
+
+  .tile-cell {
+    min-width: 20px;
+    height: 20px;
+  }
+
+  .slot-label {
+    min-width: 50px;
+    padding: 4px 2px;
+    font-size: 10px;
+  }
+
+  .tracker-slots {
+    gap: 3px;
+  }
+
+  .tracker-slot {
+    font-size: 9px;
+  }
+}

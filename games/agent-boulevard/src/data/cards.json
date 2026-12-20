@@ -1,0 +1,74 @@
+[
+  {
+    "id": "card-01",
+    "name": "Daredevil",
+    "values": [2, 3, "LOSE"],
+    "quantity": 6,
+    "imageId": "us-zt-053",
+    "color": "#41648c"
+  },
+  {
+    "id": "card-02",
+    "name": "Codebreaker",
+    "values": [0, 0, "WIN"],
+    "quantity": 6,
+    "imageId": "us-zt-007",
+    "color": "#f8d6a5"
+  },
+  {
+    "id": "card-03",
+    "name": "Sentinel",
+    "values": [0, 2, 6],
+    "quantity": 6,
+    "imageId": "us-zt-137",
+    "color": "#fea70e"
+  },
+  {
+    "id": "card-04",
+    "name": "Saboteur",
+    "values": [-1, -1, -2],
+    "quantity": 6,
+    "imageId": "us-zt-041",
+    "color": "#6b3970"
+  },
+  {
+    "id": "card-05",
+    "name": "Enforcer",
+    "values": [1, 2, 3],
+    "quantity": 6,
+    "imageId": "us-zt-340",
+    "color": "#FB923C"
+  },
+  {
+    "id": "card-06",
+    "name": "Double Agent",
+    "values": [-1, 6, -1],
+    "quantity": 6,
+    "imageId": "us-zt-042",
+    "color": "#2e7162"
+  },
+  {
+    "id": "card-07",
+    "name": "Sidekick",
+    "values": [4],
+    "quantity": 1,
+    "imageId": "us-zt-046",
+    "color": "#FACC15"
+  },
+  {
+    "id": "card-08",
+    "name": "Mole",
+    "values": [-3],
+    "quantity": 1,
+    "imageId": "us-zt-037",
+    "color": "#A3B18A"
+  },
+  {
+    "id": "card-09",
+    "name": "Mastermind",
+    "values": [0],
+    "quantity": 0,
+    "imageId": "us-zt-030",
+    "color": "#22D3EE"
+  }
+]

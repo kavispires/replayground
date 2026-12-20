@@ -1,0 +1,65 @@
+.game-log {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.game-log-head {
+  background: linear-gradient(135deg, #f0f2f5, #fafafa);
+  border-bottom: 2px solid #d9d9d9;
+}
+
+.game-log-rounds {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-height: 440px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.game-log-round + .game-log-round {
+  border-top: 1px solid #e5e7eb;
+  padding-top: 16px;
+}
+
+.game-log-round-title,
+.game-log-entry-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.game-log-round-title {
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.game-log-events {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game-log-entry {
+  padding: 10px 12px;
+  border-left: 3px solid #7c3aed;
+  border-radius: 4px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.game-log-entry-heading {
+  margin-bottom: 4px;
+  color: #1e293b;
+}
+
+@media (max-width: 768px) {
+  .game-log-rounds {
+    max-height: 320px;
+  }
+}

@@ -1,0 +1,69 @@
+/**
+ * Styles for PlayerInfo component
+ */
+
+.player-info {
+  background: #ffffff;
+  padding: 12px;
+  border-radius: 6px;
+  border: 1px solid #cbd5e1;
+  transition: all 0.3s ease;
+  min-width: 0;
+}
+
+.player-info.current-player {
+  background: rgba(24, 144, 255, 0.1);
+  border: 2px solid #1890ff;
+  box-shadow: 0 0 8px rgba(24, 144, 255, 0.3);
+}
+
+.player-name {
+  font-size: 16px;
+  color: #172033;
+  margin-right: 8px;
+}
+
+.bot-badge {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: normal;
+}
+
+.slot-certainties {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.slot-certainty-bar {
+  min-width: 0;
+}
+
+.slot-label {
+  font-size: 11px;
+  color: #475569;
+  margin-bottom: 3px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+  .player-info {
+    padding: 8px;
+  }
+
+  .player-name {
+    font-size: 14px;
+  }
+
+  .slot-certainties {
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+  }
+
+  .slot-label {
+    font-size: 9px;
+  }
+}

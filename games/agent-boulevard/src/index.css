@@ -1,0 +1,101 @@
+@import "tailwindcss" source("./");
+@import "./styles/app.css";
+
+@theme {
+  --font-sans: "Avenir Next", "Segoe UI", sans-serif;
+  --font-serif: Georgia, serif;
+  --color-primary: #7ea488;
+  --color-primary-hover: #91bd9c;
+  --color-ink: #edece4;
+  --color-ink-soft: rgb(237 236 228 / 0.85);
+  --color-ink-muted: rgb(237 236 228 / 0.45);
+  --color-canvas: #101719;
+  --color-panel: #192220;
+  --color-panel-line: #35403b;
+  --color-field: #1a3138;
+  --color-line: #386976;
+  --color-divider: #253539;
+  --color-tag: #2b4046;
+  --color-overlay: #213e45;
+  --color-focus: #c9dc94;
+  --color-lime: #b0d092;
+  --color-sage: #b8c6b2;
+  --color-mist: #bac7bd;
+  --radius-control: 10px;
+}
+
+@utility eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--color-sage);
+  line-height: 1.8;
+  font-weight: 700;
+}
+
+@utility muted {
+  color: #b4c0b8;
+  font-size: 12px;
+}
+
+@utility panel {
+  border: 1px solid var(--color-panel-line);
+  border-radius: 12px;
+  background: var(--color-panel);
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    color: var(--color-ink);
+    background: var(--color-canvas);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body {
+    background: radial-gradient(ellipse at top right, #223a32 0, transparent 45%), var(--color-canvas);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    margin-bottom: 0.5em;
+    font-weight: 500;
+  }
+
+  p {
+    margin-bottom: 1em;
+  }
+
+  ol,
+  ul,
+  dl {
+    margin-bottom: 1em;
+  }
+
+  dt {
+    font-weight: 500;
+  }
+
+  dd {
+    margin-bottom: 0.5em;
+  }
+
+  a {
+    color: var(--color-primary-hover);
+  }
+
+  code {
+    font-family: SFMono-Regular, Consolas, "Liberation Mono", Menlo, Courier, monospace;
+  }
+
+  button:focus-visible,
+  summary:focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 4px;
+  }
+}

@@ -1,0 +1,15 @@
+@import "tailwindcss" source("./");
+@source "../shared";
+
+@theme {
+  --font-sans: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background:
+    radial-gradient(ellipse at 10% 0%, #3b2a6b55, transparent 50%),
+    radial-gradient(ellipse at 90% 100%, #1f5d5a44, transparent 55%), #14111f;
+  color: #eeeaf6;
+}
