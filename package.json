@@ -2,7 +2,7 @@
   "name": "replayground",
   "private": true,
   "version": "0.1.0",
-  "description": "Solo remakes of tabletop and arcade games, built with Copilot just for fun.",
+  "description": "Solo remakes of tabletop and card games, built with Copilot just for fun.",
   "type": "module",
   "packageManager": "yarn@4.18.0",
   "engines": {

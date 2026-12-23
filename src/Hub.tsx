@@ -1,5 +1,5 @@
 import { ArrowRight, Dices } from 'lucide-react';
-import { type GameEntry, games, gameUrl } from './games';
+import { ARCADEGROUND_URL, type GameEntry, games, gameUrl } from './games';
 
 function GameCard({ game }: { game: GameEntry }) {
   return (
@@ -37,7 +37,7 @@ export function Hub() {
           <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Replayground</h1>
         </div>
         <p className="max-w-2xl text-lg text-white/70">
-          Solo remakes of tabletop and arcade games, rebuilt with Copilot just for fun. Pick a game and play
+          Solo remakes of tabletop and card games, rebuilt with Copilot just for fun. Pick a game and play
           against the bots.
         </p>
       </header>
@@ -46,8 +46,17 @@ export function Hub() {
           <GameCard key={game.id} game={game} />
         ))}
       </section>
-      <footer className="mt-auto text-sm text-white/40">
-        Fan-made recreations for personal play. All original games belong to their designers and publishers.
+      <footer className="mt-auto flex flex-col gap-2 text-sm text-white/40">
+        <p>
+          Looking for arcade games?{' '}
+          <a href={ARCADEGROUND_URL} className="text-white/70 underline hover:text-white">
+            Visit Arcadeground
+          </a>
+          .
+        </p>
+        <p>
+          Fan-made recreations for personal play. All original games belong to their designers and publishers.
+        </p>
       </footer>
     </main>
   );

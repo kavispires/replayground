@@ -49,24 +49,10 @@ export const games: GameEntry[] = [
     tags: ['Deduction', 'Daily challenge', 'Beat the Machine'],
     accent: '#4caf50',
   },
-  {
-    id: 'pop-rush',
-    title: 'Pop Rush',
-    inspiredBy: 'Super Pang',
-    tagline: 'Harpoon bouncing balloons into ever-smaller pieces across ten stages or an endless panic.',
-    tags: ['Arcade', 'Action', 'Endless mode'],
-    accent: '#ff4d8d',
-  },
-  {
-    id: 'hotline-pizza',
-    title: 'Hotline Pizza',
-    inspiredBy: 'Pizza Frenzy',
-    tagline:
-      'Answer the phones, stack matching orders and race them to the right kitchen across twelve towns.',
-    tags: ['Arcade', 'Time management', 'Three modes'],
-    accent: '#e8553d',
-  },
 ];
+
+/** The sibling collection of arcade remakes. */
+export const ARCADEGROUND_URL = 'https://www.kavispires.com/arcadeground/';
 
 export function gameUrl(id: string, base: string = import.meta.env.BASE_URL): string {
   return `${base}games/${id}/`;
