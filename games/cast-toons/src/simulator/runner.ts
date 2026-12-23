@@ -45,15 +45,15 @@ function execute(
   });
 }
 async function metadata(): Promise<Metadata> {
-  const hash = async (path: string) =>
+  const hash = async (path: URL) =>
     createHash('sha256')
       .update(await readFile(path))
       .digest('hex');
   return {
     revision: execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim(),
     dirty: !!execFileSync('git', ['status', '--porcelain'], { encoding: 'utf8' }).trim(),
-    catalogHash: await hash('src/data/cards.json'),
-    specHash: await hash('solo_simulator_benchmarks_bot_spec.md'),
+    catalogHash: await hash(new URL('../data/cards.json', import.meta.url)),
+    specHash: await hash(new URL('../../solo_simulator_benchmarks_bot_spec.md', import.meta.url)),
     policyVersion: POLICY_VERSION,
     node: process.version,
   };
