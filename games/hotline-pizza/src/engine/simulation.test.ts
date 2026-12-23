@@ -3,6 +3,7 @@ import {
   BLIMP_BAG_VALUE,
   CRIMINAL_REWARD,
   FRENZY_DURATION,
+  MAX_POLICE_RUN,
   MEMORIZE_BASE,
   MEMORIZE_PER_CUSTOMER,
   THIEF_STEAL,
@@ -75,6 +76,10 @@ function step(state: GameState, seconds: number) {
   for (let t = 0; t < seconds - 1e-9; t += DT) stepSimulation(state, DT);
 }
 
+function finishDeliveries(state: GameState) {
+  step(state, Math.max(...state.couriers.map((courier) => courier.duration)) + DT);
+}
+
 const kitchenOf = (state: GameState, toppingId: string) =>
   state.kitchens.findIndex((k) => k.toppingId === toppingId);
 
@@ -145,7 +150,10 @@ describe('dispatching', () => {
     expect(state.cash).toBe(20);
     expect(state.stats).toMatchObject({ delivered: 1, resolved: 1 });
     expect(state.couriers).toHaveLength(1);
-    step(state, 0.5);
+    step(state, state.couriers[0].duration / 2);
+    expect(state.tips).toHaveLength(0);
+    finishDeliveries(state);
+    expect(state.couriers).toHaveLength(0);
     expect(state.tips).toHaveLength(1);
     const tip = state.tips[0];
     expect(tip.amount).toBeGreaterThan(0);
@@ -156,7 +164,9 @@ describe('dispatching', () => {
   it('lets uncollected tips expire', () => {
     const state = setup();
     deliverOne(state, 'regular_a', 'cheese');
-    step(state, 0.5 + TIP_TTL + 0.1);
+    finishDeliveries(state);
+    expect(state.tips).toHaveLength(1);
+    step(state, TIP_TTL);
     expect(state.tips).toHaveLength(0);
     expect(state.cash).toBe(10);
   });
@@ -183,7 +193,7 @@ describe('dispatching', () => {
     const state = setup();
     state.day.totalOrders = 1;
     deliverOne(state, 'regular_a', 'cheese');
-    step(state, 0.6);
+    finishDeliveries(state);
     expect(state.phase).toBe('playing');
     dispatchAction(state, { type: 'collectTip', tipId: state.tips[0].id });
     step(state, DT);
@@ -244,15 +254,56 @@ describe('combos and Pizza Frenzy', () => {
 });
 
 describe('special callers', () => {
-  it('reports criminals for a reward and sends a Policeman for the same topping', () => {
+  it('sends a police car to arrest a reported criminal, then a Policeman orders from the station', () => {
     const state = setup();
     const thief = addOrder(state, 'thief', 'mushroom');
     dispatchAction(state, { type: 'pickup', orderId: thief.id });
     dispatchAction(state, { type: 'police' });
     expect(state.cash).toBe(CRIMINAL_REWARD);
+    expect(state.orders).toHaveLength(0);
+    const [run] = state.policeRuns;
+    expect(run).toMatchObject({ slotId: thief.slotId, arrested: false });
+    expect(run.route.points[0]).toEqual(run.route.points.at(-1));
+
+    // The bandit's house stays taken until the car arrives.
+    const others = state.city.customerSlots.filter((s) => s.id !== thief.slotId);
+    for (const slot of others) addOrder(state, 'regular_a', 'cheese', { slotId: slot.id, patience: 99 });
+    state.day.maxConcurrentOrders = 99;
+    state.day.totalOrders = 99;
+    state.spawnTimer = 0;
     step(state, DT);
+    expect(state.orders.some((o) => o.slotId === thief.slotId)).toBe(false);
+    state.orders = [];
+    state.spawnTimer = 9999;
+
+    step(state, run.duration / 2 + DT);
+    expect(run.arrested).toBe(true);
+    expect(drainEvents(state).some((e) => e.type === 'arrested')).toBe(true);
+    expect(state.orders.some((o) => o.archetype === 'policeman')).toBe(false);
+
+    step(state, run.duration / 2);
+    expect(state.policeRuns).toHaveLength(0);
     const cop = state.orders.find((o) => o.archetype === 'policeman');
-    expect(cop).toMatchObject({ toppingId: 'mushroom', orderMultiplier: 4, countsTowardQuota: false });
+    expect(cop).toMatchObject({
+      slotId: 'police',
+      toppingId: 'mushroom',
+      orderMultiplier: 4,
+      countsTowardQuota: false,
+    });
+  });
+
+  it('lets one Policeman order from the station at a time and drops his tip beside it', () => {
+    const state = setup();
+    state.policemanQueue.push('cheese', 'mushroom');
+    step(state, DT);
+    const cops = () => state.orders.filter((o) => o.archetype === 'policeman');
+    expect(cops()).toHaveLength(1);
+    const [cop] = cops();
+    dispatchAction(state, { type: 'pickup', orderId: cop.id });
+    dispatchAction(state, { type: 'kitchen', index: kitchenOf(state, 'cheese') });
+    finishDeliveries(state);
+    expect(state.tips[0]).toMatchObject({ slotId: 'police', x: (state.police?.x ?? 0) + 62 });
+    expect(cops()).toMatchObject([{ toppingId: 'mushroom', slotId: 'police' }]);
   });
 
   it('applies criminal penalties when sent to a kitchen', () => {
@@ -311,10 +362,10 @@ describe('special callers', () => {
   it('Banker vacuums existing and future tips', () => {
     const state = setup();
     deliverOne(state, 'regular_a', 'cheese');
-    step(state, 0.5);
+    finishDeliveries(state);
     expect(state.tips).toHaveLength(1);
     deliverOne(state, 'banker', 'pepperoni');
-    step(state, 0.5);
+    finishDeliveries(state);
     expect(state.tips).toHaveLength(0);
     expect(state.stats.tipsCollected).toBeGreaterThan(0);
   });
@@ -330,7 +381,7 @@ describe('special callers', () => {
   it('Movie Star tips $500', () => {
     const state = setup();
     deliverOne(state, 'movie_star', 'cheese');
-    step(state, 0.5);
+    finishDeliveries(state);
     expect(state.tips[0].amount).toBe(500);
   });
 
@@ -350,7 +401,7 @@ describe('blimp and day results', () => {
     const state = setup();
     state.day.totalOrders = 1;
     deliverOne(state, 'regular_a', 'cheese');
-    step(state, 0.5);
+    finishDeliveries(state);
     dispatchAction(state, { type: 'collectTip', tipId: state.tips[0].id });
     step(state, DT);
     expect(state.phase).toBe('blimp');
@@ -404,7 +455,7 @@ describe('Memory mode', () => {
       if (order.isCriminal) dispatchAction(state, { type: 'police' });
       else dispatchAction(state, { type: 'kitchen', index: kitchenOf(state, order.toppingId) });
     }
-    step(state, DT);
+    step(state, MAX_POLICE_RUN + DT);
     const cop = state.orders.find((o) => o.archetype === 'policeman');
     if (cop) {
       expect(cop.isHidden).toBe(false);

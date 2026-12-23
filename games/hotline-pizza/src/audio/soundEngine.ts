@@ -120,6 +120,9 @@ export class SoundEngine {
         case 'reported':
           this.notes('siren', [880, 660, 880, 660], 0.12, 'sawtooth', 0.07);
           break;
+        case 'arrested':
+          this.notes('siren', [660, 880], 0.1, 'square', 0.06);
+          break;
         case 'thief':
         case 'graffiti':
         case 'crank':

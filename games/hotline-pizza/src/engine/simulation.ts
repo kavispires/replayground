@@ -8,7 +8,7 @@ import {
   BLIMP_DURATION,
   COUPON_BASE_COST,
   COUPON_STEP_COST,
-  COURIER_DURATION,
+  COURIER_SPEED,
   CRIMINAL_REWARD,
   FAST_DELIVERY_PATIENCE_FRACTION,
   FRENZY_DURATION,
@@ -17,15 +17,20 @@ import {
   GRAFFITI_DURATION,
   KITCHEN_FLASH,
   MAP_WIDTH,
+  MAX_COURIER_DURATION,
   MAX_FRAME_DT,
   MAX_LEVEL,
+  MAX_POLICE_RUN,
   MAX_STARS,
   MEMORIZE_BASE,
   MEMORIZE_PER_CUSTOMER,
+  MIN_COURIER_DURATION,
+  MIN_POLICE_RUN,
   MONK_DURATION,
   MONK_SLOWDOWN,
   MONK_WAVE_PREVIEW_SCALE,
   MOVIE_STAR_TIP,
+  POLICE_SLOT_ID,
   READY_DURATION,
   SALES_BONUS_RATE,
   SATISFACTION_BONUS_PER_HALF_STAR,
@@ -49,6 +54,7 @@ import {
 import { ARCHETYPES, CRIMINALS } from './customers';
 import { generateDayDefinition } from './days';
 import { pick, random, randomRange, seedFromString, shuffle, weightedPick } from './prng';
+import { cityStreets, deliveryRoute } from './streets';
 import { clampLevel, levelStats, TOPPINGS_BY_ID } from './toppings';
 import type {
   ActiveOrder,
@@ -109,6 +115,7 @@ export function createInitialState(setup: DaySetup): GameState {
     orders: [],
     held: null,
     couriers: [],
+    policeRuns: [],
     tips: [],
     blimp: null,
     cash: 0,
@@ -155,6 +162,7 @@ export function kitchenToppingIds(state: GameState): string[] {
 }
 
 function slotOf(state: GameState, slotId: string) {
+  if (slotId === POLICE_SLOT_ID && state.police) return { id: POLICE_SLOT_ID, ...state.police };
   const slot = state.city.customerSlots.find((s) => s.id === slotId);
   if (!slot) throw new Error(`Unknown slot ${slotId}`);
   return slot;
@@ -163,6 +171,7 @@ function slotOf(state: GameState, slotId: string) {
 function freeSlots(state: GameState) {
   const taken = new Set(state.orders.map((o) => o.slotId));
   for (const pending of state.wave?.pending ?? []) taken.add(pending.slotId);
+  for (const run of state.policeRuns) if (!run.arrested) taken.add(run.slotId);
   return state.city.customerSlots.filter((s) => !taken.has(s.id));
 }
 
@@ -278,6 +287,7 @@ export function stepSimulation(state: GameState, rawDt: number): void {
   }
 
   stepCouriers(state, dt);
+  stepPoliceRuns(state, dt);
   stepTips(state, dt);
 
   if (state.stars <= 0) {
@@ -287,7 +297,8 @@ export function stepSimulation(state: GameState, rawDt: number): void {
   const quotaDone = isWaveMode(state)
     ? state.wave !== null && state.wave.subPhase === 'none'
     : state.stats.resolved >= state.day.totalOrders;
-  if (quotaDone && state.couriers.length === 0 && state.tips.length === 0) finishDay(state);
+  if (quotaDone && state.couriers.length === 0 && state.policeRuns.length === 0 && state.tips.length === 0)
+    finishDay(state);
 }
 
 function trySpawn(state: GameState) {
@@ -309,14 +320,26 @@ function trySpawn(state: GameState) {
   state.spawnTimer = randomRange(state, min, max);
 }
 
+/** One officer at a time orders from the station; the rest wait their turn. */
 function spawnPolicemen(state: GameState) {
-  while (state.policemanQueue.length > 0) {
-    const open = freeSlots(state);
-    if (open.length === 0) return;
-    const toppingId = state.policemanQueue.shift() as string;
-    const order = makeOrder(state, pick(state, open).id, 'policeman', toppingId, state.wave?.index ?? 0);
-    state.orders.push(order);
-    emit(state, { type: 'policeman', orderId: order.id });
+  if (state.policemanQueue.length === 0 || state.orders.some((o) => o.slotId === POLICE_SLOT_ID)) return;
+  const toppingId = state.policemanQueue.shift() as string;
+  const order = makeOrder(state, POLICE_SLOT_ID, 'policeman', toppingId, state.wave?.index ?? 0);
+  state.orders.push(order);
+  emit(state, { type: 'policeman', orderId: order.id });
+}
+
+function stepPoliceRuns(state: GameState, dt: number) {
+  for (const run of [...state.policeRuns]) {
+    run.progress += dt / run.duration;
+    if (!run.arrested && run.progress >= 0.5) {
+      run.arrested = true;
+      const slot = slotOf(state, run.slotId);
+      emit(state, { type: 'arrested', x: slot.x, y: slot.y });
+    }
+    if (run.progress < 1) continue;
+    state.policeRuns = state.policeRuns.filter((r) => r !== run);
+    state.policemanQueue.push(run.toppingId);
   }
 }
 
@@ -350,11 +373,12 @@ function stepCouriers(state: GameState, dt: number) {
     if (courier.progress < 1) continue;
     state.couriers = state.couriers.filter((c) => c !== courier);
     const slot = slotOf(state, courier.slotId);
+    const atStation = courier.slotId === POLICE_SLOT_ID;
     const tip = {
       id: state.nextId++,
       slotId: courier.slotId,
-      x: Math.min(MAP_WIDTH - 30, slot.x + 34),
-      y: slot.y + 22,
+      x: Math.min(MAP_WIDTH - 30, slot.x + (atStation ? 62 : 34)),
+      y: slot.y + (atStation ? 6 : 22),
       amount: courier.tipAmount,
       ttl: TIP_TTL,
       maxTtl: TIP_TTL,
@@ -479,7 +503,7 @@ function stepWave(state: GameState, dt: number) {
     case 'recall': {
       spawnPolicemen(state);
       const outstanding = state.orders.some((o) => !o.isCriminal);
-      if (outstanding || state.policemanQueue.length > 0) return;
+      if (outstanding || state.policemanQueue.length > 0 || state.policeRuns.length > 0) return;
       // Criminals left on the board simply walk away when the wave ends.
       state.orders = [];
       state.held = null;
@@ -704,7 +728,7 @@ function sendToPolice(state: GameState): boolean {
     removeOrders(state, [criminal.id]);
     state.cash += CRIMINAL_REWARD;
     state.stats.criminalsReported++;
-    state.policemanQueue.push(criminal.toppingId);
+    dispatchPoliceCar(state, criminal);
     emit(state, { type: 'reported', amount: CRIMINAL_REWARD, x: state.police.x, y: state.police.y });
     return true;
   }
@@ -719,6 +743,28 @@ function sendToPolice(state: GameState): boolean {
   advanceSequence(state, orders);
   wrongDispatch(state, orders, null, state.police.x, state.police.y);
   return true;
+}
+
+function destination(state: GameState, streets: ReturnType<typeof cityStreets>, slotId: string) {
+  if (slotId === POLICE_SLOT_ID && streets.police) return streets.police;
+  return streets.houses[state.city.customerSlots.findIndex((slot) => slot.id === slotId)];
+}
+
+function dispatchPoliceCar(state: GameState, criminal: ActiveOrder) {
+  const streets = cityStreets(state.city);
+  if (!streets.police) return;
+  const there = deliveryRoute(streets.roads, streets.police, destination(state, streets, criminal.slotId));
+  const route = { points: [...there.points, ...[...there.points].reverse()], length: there.length * 2 };
+  state.policeRuns.push({
+    id: state.nextId++,
+    slotId: criminal.slotId,
+    archetype: criminal.archetype,
+    toppingId: criminal.toppingId,
+    route,
+    progress: 0,
+    duration: Math.min(MAX_POLICE_RUN, Math.max(MIN_POLICE_RUN, route.length / COURIER_SPEED)),
+    arrested: false,
+  });
 }
 
 function wrongDispatch(
@@ -755,20 +801,22 @@ function deliver(state: GameState, orders: ActiveOrder[], kitchen: Kitchen, inde
   const multiplier = state.frenzyTimer > 0 ? FRENZY_MULTIPLIER : 1;
   let amount = 0;
   let fast = false;
+  const streets = cityStreets(state.city);
   for (const order of orders) {
     amount += baseValue * order.orderMultiplier * multiplier;
     if (state.mode !== 'speed' || order.patience / order.maxPatience >= FAST_DELIVERY_PATIENCE_FRACTION)
       fast = true;
-    const slot = slotOf(state, order.slotId);
+    const route = deliveryRoute(
+      streets.roads,
+      streets.kitchens[index],
+      destination(state, streets, order.slotId),
+    );
     state.couriers.push({
       id: state.nextId++,
       slotId: order.slotId,
-      fromX: kitchen.x,
-      fromY: kitchen.y,
-      toX: slot.x,
-      toY: slot.y,
+      route,
       progress: 0,
-      duration: COURIER_DURATION,
+      duration: Math.min(MAX_COURIER_DURATION, Math.max(MIN_COURIER_DURATION, route.length / COURIER_SPEED)),
       tipAmount: tipFor(state, order),
       color: state.toppingColors[toppingId] ?? '#f59e0b',
     });

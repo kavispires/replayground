@@ -1,34 +1,16 @@
 import { memo, type ReactNode } from 'react';
 import { MAP_HEIGHT, MAP_WIDTH } from '../engine/constants';
 import { random, randomRange, seedFromString } from '../engine/prng';
-import type { CityDefinition, LayoutTemplate, Point } from '../engine/types';
+import { cityStreets, type Road } from '../engine/streets';
+import type { CityDefinition, Point } from '../engine/types';
 import { type DecorKind, type HouseStyle, THEMES, type ThemePalette } from './themes';
 
-interface Road {
-  x1: number;
-  y1: number;
-  x2: number;
-  y2: number;
-}
-
 const ROAD_WIDTH = 22;
+const roadPath = ({ from, to }: Road) => `M${from.x} ${from.y} L${to.x} ${to.y}`;
 
-function roadsFor(template: LayoutTemplate): Road[] {
-  const h = (y: number): Road => ({ x1: -20, y1: y, x2: MAP_WIDTH + 20, y2: y });
-  const v = (x: number): Road => ({ x1: x, y1: -20, x2: x, y2: MAP_HEIGHT + 20 });
-  switch (template) {
-    case 'central_plaza':
-      return [h(160), h(395), v(150), v(810)];
-    case 'twin_avenues':
-      return [v(150), v(810), h(48), h(490)];
-    case 'bottom_boulevard':
-      return [h(155), h(265), h(380), h(494), v(28), v(932)];
-  }
-}
-
-function distanceToRoad(p: Point, road: Road): number {
-  if (road.y1 === road.y2) return Math.abs(p.y - road.y1);
-  return Math.abs(p.x - road.x1);
+function distanceToRoad(p: Point, { from, to }: Road): number {
+  const clamp = (n: number, a: number, b: number) => Math.min(Math.max(a, b), Math.max(Math.min(a, b), n));
+  return Math.hypot(p.x - clamp(p.x, from.x, to.x), p.y - clamp(p.y, from.y, to.y));
 }
 
 interface Decor extends Point {
@@ -264,9 +246,11 @@ function House({
 
 function MapBackdropInner({ city }: { city: CityDefinition }) {
   const palette = THEMES[city.theme];
-  const roads = roadsFor(city.layoutTemplate);
+  const { roads, kitchens, houses } = cityStreets(city);
+  const driveways = [...kitchens, ...houses];
   const plaza = plazaFor(city);
-  const decor = sampleDecor(city, roads, palette, plaza);
+  const decor = sampleDecor(city, [...roads, ...driveways], palette, plaza);
+  const streetsPath = roads.map(roadPath).join(' ');
   const specks = Array.from({ length: 70 }, (_, i) => {
     const rng = { rngState: seedFromString(`speck:${city.id}:${i}`) };
     return { x: random(rng) * MAP_WIDTH, y: random(rng) * MAP_HEIGHT, r: randomRange(rng, 2, 6) };
@@ -292,29 +276,6 @@ function MapBackdropInner({ city }: { city: CityDefinition }) {
           />
         </g>
       )}
-      {roads.map((r) => (
-        <g key={`${r.x1}-${r.y1}-${r.x2}-${r.y2}`}>
-          <line
-            x1={r.x1}
-            y1={r.y1}
-            x2={r.x2}
-            y2={r.y2}
-            stroke={palette.roadEdge}
-            strokeWidth={ROAD_WIDTH + 6}
-          />
-          <line x1={r.x1} y1={r.y1} x2={r.x2} y2={r.y2} stroke={palette.road} strokeWidth={ROAD_WIDTH} />
-          <line
-            x1={r.x1}
-            y1={r.y1}
-            x2={r.x2}
-            y2={r.y2}
-            stroke={palette.roadLine}
-            strokeWidth="2"
-            strokeDasharray="12 10"
-            opacity="0.8"
-          />
-        </g>
-      ))}
       {plaza && (
         <rect
           x={plaza.x}
@@ -330,6 +291,19 @@ function MapBackdropInner({ city }: { city: CityDefinition }) {
       {decor.map((item) => (
         <DecorItem key={`${item.x}-${item.y}`} item={item} palette={palette} />
       ))}
+      <g fill="none" strokeLinecap="round" data-streets="">
+        <path d={streetsPath} stroke={palette.roadEdge} strokeWidth={ROAD_WIDTH + 6} />
+        <path d={driveways.map(roadPath).join(' ')} stroke={palette.roadEdge} strokeWidth="15" />
+        <path d={driveways.map(roadPath).join(' ')} stroke={palette.road} strokeWidth="11" />
+        <path d={streetsPath} stroke={palette.road} strokeWidth={ROAD_WIDTH} />
+        <path
+          d={streetsPath}
+          stroke={palette.roadLine}
+          strokeWidth="1.5"
+          strokeDasharray="10 10"
+          opacity="0.65"
+        />
+      </g>
       {city.customerSlots.map((slot, i) => (
         <g key={slot.id}>
           <rect

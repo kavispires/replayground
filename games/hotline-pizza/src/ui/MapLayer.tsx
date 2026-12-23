@@ -1,9 +1,18 @@
 import type { PointerEvent as ReactPointerEvent } from 'react';
 import { Portrait } from '../art/Portrait';
 import { ToppingGlyph } from '../art/ToppingIcon';
-import { TIP_BLINK_TIME } from '../engine/constants';
+import { POLICE_SLOT_ID, TIP_BLINK_TIME } from '../engine/constants';
+import { carPosition } from '../engine/streets';
 import { levelStats } from '../engine/toppings';
-import type { ActiveOrder, DeliveryCourier, GameState, Kitchen, TipDrop } from '../engine/types';
+import type {
+  ActiveOrder,
+  DeliveryCourier,
+  GameState,
+  Kitchen,
+  Point,
+  PoliceRun,
+  TipDrop,
+} from '../engine/types';
 
 export interface Popup {
   id: number;
@@ -46,6 +55,7 @@ function KitchenNode({
       transform={`translate(${kitchen.x} ${kitchen.y})`}
       role="button"
       aria-label={`Kitchen ${index + 1}`}
+      data-delivery-target={index}
       data-topping={kitchen.toppingId}
       onPointerDown={onPress}
       className="cursor-pointer"
@@ -148,6 +158,7 @@ function PoliceNode({
       transform={`translate(${x} ${y})`}
       role="button"
       aria-label="Police station"
+      data-delivery-target="police"
       onPointerDown={onPress}
       className="cursor-pointer"
     >
@@ -177,6 +188,13 @@ function PoliceNode({
   );
 }
 
+/** Where an order's customer stands; officers order from the roof of the station, kept on the map. */
+function orderAnchor(state: GameState, order: ActiveOrder): Point | undefined {
+  if (order.slotId === POLICE_SLOT_ID && state.police)
+    return { x: state.police.x, y: Math.max(state.police.y - 44, 68) };
+  return state.city.customerSlots.find((s) => s.id === order.slotId);
+}
+
 function OrderNode({
   order,
   state,
@@ -190,8 +208,9 @@ function OrderNode({
   showSequence: boolean;
   onPress: Handler;
 }) {
-  const slot = state.city.customerSlots.find((s) => s.id === order.slotId);
+  const slot = orderAnchor(state, order);
   if (!slot) return null;
+  const atStation = order.slotId === POLICE_SLOT_ID;
   const pop = Math.min(1, order.age / 0.18);
   const shake = order.shakeTimer > 0 ? Math.sin(order.shakeTimer * 70) * 4 : 0;
   const fraction = Math.max(0, order.patience / order.maxPatience);
@@ -209,8 +228,16 @@ function OrderNode({
       onPointerDown={onPress}
       className="cursor-pointer"
     >
-      <circle cy="-22" r="40" fill="transparent" />
-      <g transform={`translate(26 -2) scale(${0.85 * pop})`}>
+      {atStation ? (
+        <circle cy="-40" r="28" fill="transparent" />
+      ) : (
+        <circle cy="-22" r="40" fill="transparent" />
+      )}
+      <g
+        transform={
+          atStation ? `translate(36 -34) scale(${0.7 * pop})` : `translate(26 -2) scale(${0.85 * pop})`
+        }
+      >
         <Portrait archetype={order.archetype} variant={order.id} />
       </g>
       <g transform={`translate(0 -40) scale(${pop})`} opacity={order.isHeld ? 0.45 : 1}>
@@ -321,25 +348,60 @@ function TipNode({ tip, onPress }: { tip: TipDrop; onPress: Handler }) {
 }
 
 function CourierNode({ courier }: { courier: DeliveryCourier }) {
-  const t = Math.min(1, courier.progress);
-  const cx = (courier.fromX + courier.toX) / 2;
-  const cy = Math.min(courier.fromY, courier.toY) - 70;
-  const x = (1 - t) * (1 - t) * courier.fromX + 2 * (1 - t) * t * cx + t * t * courier.toX;
-  const y = (1 - t) * (1 - t) * courier.fromY + 2 * (1 - t) * t * cy + t * t * courier.toY;
+  const { x, y, angle } = carPosition(courier.route, courier.progress);
   return (
-    <g>
-      <path
-        d={`M${courier.fromX} ${courier.fromY} Q${cx} ${cy} ${courier.toX} ${courier.toY}`}
-        stroke={courier.color}
-        strokeWidth="3"
-        strokeDasharray="4 8"
-        fill="none"
-        opacity={0.55 * (1 - t)}
+    <g data-delivery-car="" transform={`translate(${x} ${y}) rotate(${angle})`} pointerEvents="none">
+      <ellipse cx="-1" rx="15" ry="9" fill="#000" opacity="0.22" />
+      <path d="M-8 -7h4m8 0h4M-8 7h4m8 0h4" stroke="#171717" strokeWidth="3" strokeLinecap="round" />
+      <rect
+        x="-13"
+        y="-7"
+        width="26"
+        height="14"
+        rx="5"
+        fill={courier.color}
+        stroke="#431407"
+        strokeWidth="1.5"
       />
-      <g transform={`translate(${x} ${y})`}>
-        <circle r="11" fill="#fff" stroke={courier.color} strokeWidth="3" />
-        <rect x="-6" y="-6" width="12" height="12" rx="2" fill="#F59E0B" />
-        <path d="M-6 -1 L6 -1" stroke="#B45309" strokeWidth="1.2" />
+      <path d="M-8 -4h12l4 2v4l-4 2H-8Z" fill="#0F172A" />
+      <path d="M4 -4l4 2v4L4 4Z" fill="#BAE6FD" />
+      <rect x="-7" y="-3.5" width="9" height="7" rx="2" fill="#FFF7ED" />
+      <path d="M-5 -2v4l5 -2Z" fill="#F59E0B" />
+      <path d="M11 -4v1m0 6v1" stroke="#FEF3C7" strokeWidth="2" strokeLinecap="round" />
+    </g>
+  );
+}
+
+function PoliceRunNode({ run, state }: { run: PoliceRun; state: GameState }) {
+  const { x, y, angle } = carPosition(run.route, run.progress);
+  const house = state.city.customerSlots.find((s) => s.id === run.slotId);
+  const flash = Math.sin(state.time * 14) > 0;
+  return (
+    <g pointerEvents="none">
+      {!run.arrested && house && (
+        <g data-bandit="" transform={`translate(${house.x + 26} ${house.y - 2}) scale(0.85)`}>
+          <circle cy="-14" r="20" fill="none" stroke={flash ? '#EF4444' : '#3B82F6'} strokeWidth="3" />
+          <Portrait archetype={run.archetype} variant={run.id} />
+        </g>
+      )}
+      <g data-police-car="" transform={`translate(${x} ${y}) rotate(${angle})`}>
+        <ellipse cx="-1" rx="15" ry="9" fill="#000" opacity="0.22" />
+        <path d="M-8 -7h4m8 0h4M-8 7h4m8 0h4" stroke="#171717" strokeWidth="3" strokeLinecap="round" />
+        <rect
+          x="-13"
+          y="-7"
+          width="26"
+          height="14"
+          rx="5"
+          fill="#F8FAFC"
+          stroke="#1E3A8A"
+          strokeWidth="1.5"
+        />
+        <path d="M-13 -2h26v4h-26Z" fill="#1E3A8A" />
+        <path d="M4 -4l4 2v4L4 4Z" fill="#BAE6FD" />
+        <rect x="-4" y="-5" width="3.5" height="10" rx="1" fill={flash ? '#EF4444' : '#3B82F6'} />
+        <rect x="-0.5" y="-5" width="3.5" height="10" rx="1" fill={flash ? '#3B82F6' : '#EF4444'} />
+        {run.arrested && <circle cx="-9" r="2.5" fill="#7C3AED" />}
       </g>
     </g>
   );
@@ -402,6 +464,9 @@ export function MapLayer({ state, popups, onOrder, onKitchen, onPolice, onTip, o
   const showSequence = state.mode === 'simon_says' && wave?.subPhase === 'reveal';
   return (
     <g>
+      {state.policeRuns.map((run) => (
+        <PoliceRunNode key={run.id} run={run} state={state} />
+      ))}
       {state.kitchens.map((kitchen, i) => (
         <KitchenNode
           key={kitchen.id}
@@ -422,8 +487,8 @@ export function MapLayer({ state, popups, onOrder, onKitchen, onPolice, onTip, o
       )}
       {[...state.orders]
         .sort((a, b) => {
-          const sa = state.city.customerSlots.find((s) => s.id === a.slotId)?.y ?? 0;
-          const sb = state.city.customerSlots.find((s) => s.id === b.slotId)?.y ?? 0;
+          const sa = orderAnchor(state, a)?.y ?? 0;
+          const sb = orderAnchor(state, b)?.y ?? 0;
           return sa - sb;
         })
         .map((order) => (

@@ -639,7 +639,8 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
               <h3 className="mb-1 font-bold text-crust">Taking orders</h3>
               <p>
                 Tap a customer to take their order, then tap the kitchen that bakes that topping (or press its
-                number key). A delivery scooter drops a tip at the house. Tap it before it fades.
+                number key). You can also drag an order directly onto the kitchen. The delivery car drops a
+                tip when it reaches the house. Tap it before it fades.
               </p>
             </section>
             <section>
@@ -701,7 +702,8 @@ export function HowToPlay({ onClose }: { onClose: () => void }) {
               ))}
             </ul>
             <p className="mt-3 text-xs text-cream/60">
-              Crooks have a dashed red speech bubble. Send them to the police station for a $500 reward.
+              Crooks have a dashed red speech bubble. Send them to the police station for a $500 reward, and a
+              police car will pick them up.
             </p>
           </div>
         </div>

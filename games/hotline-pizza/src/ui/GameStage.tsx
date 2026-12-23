@@ -48,8 +48,8 @@ const MODE_LABEL = { speed: 'Speed mode', memory: 'Memory mode', simon_says: 'Si
 function coachHint(state: GameState): string | null {
   if (state.phase !== 'playing') return null;
   if (state.tips.length > 0 && !state.held) return 'Grab the green tip before it disappears!';
-  if (state.held) return 'Now tap the kitchen with the same topping (or press its number key).';
-  if (state.orders.length > 0) return 'A customer is calling! Tap them to take their order.';
+  if (state.held) return 'Drop on the matching kitchen, tap it, or press its number key.';
+  if (state.orders.length > 0) return 'A customer is calling! Tap or drag their order.';
   return null;
 }
 
@@ -73,6 +73,7 @@ export function GameStage({
   const banner = useRef<Banner | null>(null);
   const shake = useRef(0);
   const cursor = useRef<{ x: number; y: number } | null>(null);
+  const orderPointer = useRef<number | null>(null);
   const svgRef = useRef<SVGSVGElement>(null);
   const finished = useRef(false);
   const nextPopupId = useRef(1);
@@ -110,6 +111,9 @@ export function GameStage({
             break;
           case 'reported':
             addPopup(`+$${event.amount} Citizen Award`, event.x, event.y - 54, '#93C5FD', true);
+            break;
+          case 'arrested':
+            addPopup('Busted!', event.x, event.y - 50, '#93C5FD', true);
             break;
           case 'crank':
             addPopup('Prank call! Combo lost', event.x, event.y - 50, '#F87171');
@@ -189,8 +193,9 @@ export function GameStage({
   const act = useCallback(
     (action: GameAction) => {
       sound.unlock();
-      dispatchAction(state, action);
+      const accepted = dispatchAction(state, action);
       handleEvents(drainEvents(state));
+      return accepted;
     },
     [state, handleEvents],
   );
@@ -259,8 +264,40 @@ export function GameStage({
 
   const press = (action: GameAction) => (event: ReactPointerEvent) => {
     event.stopPropagation();
-    if (event.button !== 0) return;
+    if (event.button !== 0 || !event.isPrimary) return;
     act(action);
+  };
+
+  const takeOrder = (orderId: number) => (event: ReactPointerEvent) => {
+    event.stopPropagation();
+    if (event.button !== 0 || !event.isPrimary || orderPointer.current !== null) return;
+    const svg = svgRef.current;
+    if (!svg || !act({ type: 'pickup', orderId }) || !state.held?.orderIds.includes(orderId)) return;
+    try {
+      svg.setPointerCapture(event.pointerId);
+    } catch {
+      // Without capture the release can land outside the map, so fall back to tap-to-dispatch.
+      return;
+    }
+    orderPointer.current = event.pointerId;
+    cursor.current = svgPoint(svg, event.clientX, event.clientY);
+  };
+
+  const clearOrderPointer = (event: ReactPointerEvent<SVGSVGElement>) => {
+    if (orderPointer.current !== event.pointerId) return;
+    orderPointer.current = null;
+    if (event.pointerType !== 'mouse') cursor.current = null;
+  };
+
+  const dropOrder = (event: ReactPointerEvent<SVGSVGElement>) => {
+    if (orderPointer.current !== event.pointerId) return;
+    clearOrderPointer(event);
+    // Pointer capture keeps touch and mouse releases on the map; hit-test beneath the pointer.
+    const target = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-delivery-target]');
+    if (!target || !event.currentTarget.contains(target)) return;
+    const destination = target.getAttribute('data-delivery-target');
+    if (destination === 'police') act({ type: 'police' });
+    else if (destination !== null) act({ type: 'kitchen', index: Number(destination) });
   };
 
   const hud = toHudSnapshot(state);
@@ -290,19 +327,23 @@ export function GameStage({
             className="block touch-none"
             style={{ transform: `translateX(${shakeX}px)` }}
             onPointerMove={(event) => {
-              if (event.pointerType !== 'mouse' || !svgRef.current) {
-                cursor.current = null;
+              if (
+                !event.isPrimary ||
+                (event.pointerType !== 'mouse' && orderPointer.current !== event.pointerId)
+              )
                 return;
-              }
-              cursor.current = svgPoint(svgRef.current, event.clientX, event.clientY);
+              cursor.current = svgPoint(event.currentTarget, event.clientX, event.clientY);
             }}
+            onPointerUp={dropOrder}
+            onPointerCancel={clearOrderPointer}
+            onLostPointerCapture={clearOrderPointer}
             onContextMenu={(e) => e.preventDefault()}
             onPointerLeave={() => {
               cursor.current = null;
             }}
             onPointerDown={(event) => {
               sound.unlock();
-              if (event.button === 2 || state.held) act({ type: 'cancel' });
+              if (event.isPrimary && (event.button === 2 || state.held)) act({ type: 'cancel' });
             }}
             aria-label={`${state.city.name} map`}
             role="application"
@@ -311,7 +352,7 @@ export function GameStage({
             <MapLayer
               state={state}
               popups={popups.current}
-              onOrder={(id) => press({ type: 'pickup', orderId: id })}
+              onOrder={takeOrder}
               onKitchen={(index) => press({ type: 'kitchen', index })}
               onPolice={press({ type: 'police' })}
               onTip={(id) => press({ type: 'collectTip', tipId: id })}

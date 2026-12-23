@@ -53,7 +53,13 @@ export const FRENZY_THRESHOLD = 5;
 export const FRENZY_DURATION = 10;
 export const FRENZY_MULTIPLIER = 2;
 
-export const COURIER_DURATION = 0.45;
+export const COURIER_SPEED = 680;
+/** Policemen place their orders from the station instead of a house. */
+export const POLICE_SLOT_ID = 'police';
+export const MIN_POLICE_RUN = 1.5;
+export const MAX_POLICE_RUN = 3;
+export const MIN_COURIER_DURATION = 0.75;
+export const MAX_COURIER_DURATION = 1.65;
 export const TIP_TTL = 6;
 export const TIP_BLINK_TIME = 2;
 export const MOVIE_STAR_TIP = 500;

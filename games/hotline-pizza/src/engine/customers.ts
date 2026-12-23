@@ -82,7 +82,7 @@ export const ARCHETYPES: Readonly<Record<CustomerArchetype, ArchetypeDefinition>
     orderMultiplier: 4,
     patienceFactor: 1.1,
     isCriminal: false,
-    description: 'Shows up after you report a criminal. Pays ×4.',
+    description: 'Orders from the police station after his car brings in a crook. Pays ×4.',
   },
   crank_caller: {
     id: 'crank_caller',

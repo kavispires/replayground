@@ -11,6 +11,8 @@
 > - **Balance:** tuned with a headless bot (zero mistakes, one click per reaction time). Speed's spawn interval floor is 1.35 s (not 0.95 s) with gentler slopes, concurrent orders cap at 7, and late towns get more patience (Coral Lagoon 12.5 s → Olympus Crater 10.5 s). Cash goals use `GOAL_FACTOR` per mode: 0.85 for Speed, 0.42 for Memory, 0.40 for Simon Says (Day 1 goal is $150 in the wave modes).
 > - **Criminals:** a criminal who runs out of patience leaves without a penalty; criminals don't count toward the quota or the Perfect Day.
 > - **Bonus round:** the time bonus is scaled by the round's accuracy, so rushing out empty pizzas doesn't pay.
+> - **Deliveries:** drag an order onto a kitchen and release to dispatch, or use the existing tap and key controls. Delivery cars follow connected streets and driveways; tips appear on arrival.
+> - **Police:** reporting a crook sends a police car from the station to the crook's house and back (the house stays taken until the arrest). Then a Policeman orders from the station itself, one at a time; his tip drops beside the station. Days and waves wait for the police car to return.
 > - **Custom pizzas:** behave like toppings (`custom:<id>`), with the standard value curve and their own saved level.
 
 # Pizza Frenzy (Solo Edition) — Complete Build & Copilot Specification

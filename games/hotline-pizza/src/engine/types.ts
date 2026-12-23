@@ -130,13 +130,27 @@ export interface HeldStack {
   orderIds: number[];
 }
 
+export interface DeliveryRoute {
+  points: Point[];
+  length: number;
+}
+
+/** A police car's round trip: station → criminal's house → station. */
+export interface PoliceRun {
+  id: number;
+  slotId: string;
+  archetype: CustomerArchetype;
+  toppingId: string;
+  route: DeliveryRoute;
+  progress: number;
+  duration: number;
+  arrested: boolean;
+}
+
 export interface DeliveryCourier {
   id: number;
   slotId: string;
-  fromX: number;
-  fromY: number;
-  toX: number;
-  toY: number;
+  route: DeliveryRoute;
   progress: number;
   duration: number;
   tipAmount: number;
@@ -210,6 +224,7 @@ export interface GameState {
   orders: ActiveOrder[];
   held: HeldStack | null;
   couriers: DeliveryCourier[];
+  policeRuns: PoliceRun[];
   tips: TipDrop[];
   blimp: BlimpState | null;
   cash: number;
@@ -251,6 +266,7 @@ export type GameEvent =
   | { type: 'wrong'; kitchenIndex: number | null; count: number; x: number; y: number }
   | { type: 'out_of_order'; x: number; y: number }
   | { type: 'reported'; amount: number; x: number; y: number }
+  | { type: 'arrested'; x: number; y: number }
   | { type: 'crank'; kitchenIndex: number; x: number; y: number }
   | { type: 'thief'; kitchenIndex: number; amount: number; x: number; y: number }
   | { type: 'graffiti'; kitchenIndex: number; x: number; y: number }
