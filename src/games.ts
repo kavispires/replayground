@@ -57,6 +57,15 @@ export const games: GameEntry[] = [
     tags: ['Arcade', 'Action', 'Endless mode'],
     accent: '#ff4d8d',
   },
+  {
+    id: 'hotline-pizza',
+    title: 'Hotline Pizza',
+    inspiredBy: 'Pizza Frenzy',
+    tagline:
+      'Answer the phones, stack matching orders and race them to the right kitchen across twelve towns.',
+    tags: ['Arcade', 'Time management', 'Three modes'],
+    accent: '#e8553d',
+  },
 ];
 
 export function gameUrl(id: string, base: string = import.meta.env.BASE_URL): string {

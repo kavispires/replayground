@@ -11,6 +11,7 @@ its own page in a single Vite multi-page app.
 | Crazy Race      | `games/race`            | Magical Athlete |
 | Logic Vault     | `games/logic-vault`     | Turing Machine  |
 | Pop Rush        | `games/pop-rush`        | Super Pang      |
+| Hotline Pizza   | `games/hotline-pizza`   | Pizza Frenzy    |
 
 ## Stack
 

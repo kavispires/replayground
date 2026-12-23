@@ -84,6 +84,14 @@ export default defineConfig({
         extends: true,
         test: { name: 'pop-rush', include: ['games/pop-rush/src/**/*.test.{ts,tsx}'], environment: 'node' },
       },
+      {
+        extends: true,
+        test: {
+          name: 'hotline-pizza',
+          include: ['games/hotline-pizza/src/**/*.test.{ts,tsx}'],
+          environment: 'node',
+        },
+      },
     ],
   },
 });
